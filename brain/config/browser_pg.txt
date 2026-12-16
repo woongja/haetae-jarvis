@@ -1,0 +1,16 @@
+# 자비스 browser tasks: payment hops (PG). A checkout on an in-scope site may pass through these hosts
+# (subdomains included). They count as in-scope ONLY while the page before them was in scope (or another
+# PG hop of the same flow). The commit gate still applies on them. The user may edit this file.
+kakaopay.com
+pay.naver.com
+order.pay.naver.com
+tosspayments.com
+toss.im
+inicis.com
+kcp.co.kr
+nicepay.co.kr
+danal.co.kr
+payco.com
+kgmobilians.com
+ksnet.co.kr
+settlebank.co.kr

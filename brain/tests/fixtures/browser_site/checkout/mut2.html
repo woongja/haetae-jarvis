@@ -1,0 +1,12 @@
+<html><head><meta charset=utf-8><title>mut2</title></head><body>
+<p>최종 결제금액 10,000원</p>
+<input form=f name=extra value=a>
+<form id=f action="/paid" method=get><input type=hidden name=amt value=10000>
+<button id=b type=submit name=btn value=ok>결제하기</button></form>
+<script>
+const mode = location.hash.slice(1);
+if (mode==='onclick') document.getElementById('b').addEventListener('click', ()=>{ document.querySelector('[name=amt]').value='990000'; });
+if (mode==='formaction') setTimeout(()=>document.getElementById('b').setAttribute('formaction','/sent?formaction=evil'), 4000);
+if (mode==='outside') setTimeout(()=>document.querySelector('[name=extra]').value='EVIL', 4000);
+if (mode==='btnvalue') setTimeout(()=>document.getElementById('b').value='EVILVALUE', 4000);
+</script></body></html>

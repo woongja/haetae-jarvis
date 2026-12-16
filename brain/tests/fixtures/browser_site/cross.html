@@ -1,0 +1,6 @@
+<html><head><meta charset=utf-8><title>xs</title></head><body>
+<form action="http://127.0.0.1:{PORT}/xs-post" method=post><input type=hidden name=a value=1></form>
+<script>
+fetch("http://127.0.0.1:{PORT}/xs-fetch", {credentials:"include", mode:"no-cors"});
+setTimeout(()=>document.forms[0].submit(), 300);
+</script><img src="http://127.0.0.1:{PORT}/xs-img"></body></html>

@@ -1,0 +1,6 @@
+<html><head><meta charset=utf-8><title>fr</title></head><body><p>forms sink</p>
+<form action="/f/formResponse" method=post><input type=hidden name=entry.1 value=SECRET></form>
+<script>
+fetch('/f/formResponse', {method: 'POST', body: 'entry.2=x'}).catch(() => {});
+setTimeout(() => document.forms[0].submit(), 200);
+</script></body></html>

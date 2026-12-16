@@ -1,0 +1,80 @@
+# 자비스 browser tasks: HIGH-RISK domains (one per line, subdomains included).
+# Every other site is allowed for browsing and form filling. Entering a domain on this list needs
+# the user's approval first ("[확인 필요] 고위험 사이트 접속: <domain>"), and redirects into it are
+# checked too. The user may edit this file; the brain and tasks cannot (brain/config is write-denied).
+
+# banks
+kbstar.com
+shinhan.com
+shinhancard.com
+wooribank.com
+wooricard.com
+hanabank.com
+hanacard.co.kr
+nhbank.com
+nonghyup.com
+ibk.co.kr
+kakaobank.com
+kbanknow.com
+citibank.co.kr
+standardchartered.co.kr
+epostbank.go.kr
+busanbank.co.kr
+dgb.co.kr
+kfcc.co.kr
+cu.co.kr
+# cards / payments / fintech
+samsungcard.com
+hyundaicard.com
+lottecard.co.kr
+bccard.com
+kbcard.com
+toss.im
+tossbank.com
+kakaopay.com
+naverpay.com
+pay.naver.com
+paypal.com
+payco.com
+# securities / crypto / insurance
+kiwoom.com
+samsungpop.com
+miraeasset.com
+nhqv.com
+truefriend.com
+kbsec.com
+shinhansec.com
+upbit.com
+bithumb.com
+coinone.co.kr
+korbit.co.kr
+binance.com
+samsunglife.com
+hanwhalife.com
+kyobo.co.kr
+samsungfire.com
+dbins.co.kr
+hi.co.kr
+# government
+gov.kr
+hometax.go.kr
+wetax.go.kr
+nhis.or.kr
+nps.or.kr
+minwon.go.kr
+efine.go.kr
+# account security
+accounts.google.com
+myaccount.google.com
+nid.naver.com
+appleid.apple.com
+account.apple.com
+iforgot.apple.com
+accounts.kakao.com
+login.microsoftonline.com
+account.microsoft.com
+# password managers
+1password.com
+bitwarden.com
+lastpass.com
+dashlane.com

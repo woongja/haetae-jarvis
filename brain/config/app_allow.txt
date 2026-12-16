@@ -1,0 +1,7 @@
+# 자비스 앱 조작(task profile "app") 허용 목록. 사용자가 고칠 수 있다.
+# 형식: 이름 | 번들 ID | 모드(read|act|send) | 서명(apple 또는 10자 Team ID)
+# 지금 단계(A1)는 모드와 관계없이 읽기만 한다. 결제·금융·시스템 설정·보안·터미널·브라우저 앱은
+# 여기 적어도 brain/app_ctl.py의 하드 차단 목록이 막는다.
+Notes | com.apple.Notes | act | apple
+Calendar | com.apple.iCal | act | apple
+Finder | com.apple.finder | read | apple   # 파일 조작은 코드 실행과 같아서 읽기만 (Opus 검증 2026-12-13)

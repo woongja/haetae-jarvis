@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleExecutable</key>
+	<string>HaetaeEye</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.haetae.eye</string>
+	<key>CFBundleName</key>
+	<string>HaetaeEye</string>
+	<key>CFBundleDisplayName</key>
+	<string>자비스 눈</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>자비스가 부를 때만 화면을 한 장 봅니다.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

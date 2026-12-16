@@ -1,0 +1,11 @@
+# 자비스 <mac action="open_app" name="..."/>: only these app names (exact, case-insensitive).
+# Opened with `open -a <name>`, never by path. The user may edit this file.
+Finder
+Safari
+Google Chrome
+Notes
+Calendar
+Mail
+Obsidian
+Music
+Messages

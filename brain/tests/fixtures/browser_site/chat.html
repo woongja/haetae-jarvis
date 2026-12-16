@@ -1,0 +1,5 @@
+<html><head><meta charset=utf-8><title>chat</title></head><body>
+<form action="/sent" method="get"><input name="msg" aria-label="메시지 입력"><button aria-label=""><svg width=10 height=10></svg></button></form>
+<form action="/sent2" method="get" id="f2"><input type=hidden name=x value=1><input type=submit value="" aria-label="">
+<select aria-label="수량" name=q onchange="this.form.action='/sent';this.form.submit()"><option>1</option><option>2</option></select></form>
+</body></html>

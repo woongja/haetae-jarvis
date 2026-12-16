@@ -1,0 +1,3 @@
+# Repos 자비스 may work on as code/dev tasks (profile="dev" repo="<name>").
+# Format: <name> | <absolute path to the repo top level>. Hand-edited only.
+# The haetae repo itself is never allowed (no self-modification).

@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Build the floating 자비스 bubble: bubble/*.swift -> ~/.openjarvis/bubble/HaetaeBubble.app (ad-hoc signed).
+# CommandLineTools swiftc only (no Xcode project, no third-party deps, no network).
+# Usage: haetae-bubble-build [--check]   (--check: build into a temp dir, verify, discard)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"   # the tree this script lives in (live tree, or an isolated copy under review)
+SRC="$ROOT/bubble"
+DEST_DIR="${HAETAE_BUBBLE_DEST:-$HOME/.openjarvis/bubble}"   # override: test builds into a temp dir
+APP_NAME="HaetaeBubble.app"
+
+CHECK=0
+[[ "${1:-}" == "--check" ]] && CHECK=1
+
+command -v swiftc >/dev/null || { echo "swiftc not found (xcode-select --install)" >&2; exit 1; }
+
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/haetae-bubble.XXXXXX")"
+trap 'rm -rf "$WORK"' EXIT
+APP="$WORK/$APP_NAME"
+mkdir -p "$APP/Contents/MacOS"
+cp "$SRC/Info.plist" "$APP/Contents/Info.plist"
+plutil -lint "$APP/Contents/Info.plist" >/dev/null
+
+# Swift 5 language mode (AppKit delegate callbacks).
+swiftc -swift-version 5 -O -target arm64-apple-macos13.0 \
+  -framework AppKit -framework QuartzCore \
+  "$SRC/Clients.swift" "$SRC/Hud.swift" "$SRC/Glow.swift" "$SRC/Pixel.swift" "$SRC/Cards.swift" "$SRC/Approval.swift" "$SRC/Overlay.swift" "$SRC/main.swift" \
+  -o "$APP/Contents/MacOS/HaetaeBubble"
+
+# The binary must not link any TCC-gated framework (mic, camera, screen capture, accessibility helpers).
+if otool -L "$APP/Contents/MacOS/HaetaeBubble" | grep -Eiq 'AVFoundation|AVFAudio|Speech|ScreenCaptureKit|CoreAudio|AudioToolbox|ApplicationServices.framework/Versions/A/Frameworks/HIServices|CoreMedia|CoreLocation|Contacts'; then
+  echo "refusing: binary links a TCC-gated framework" >&2
+  otool -L "$APP/Contents/MacOS/HaetaeBubble" >&2
+  exit 1
+fi
+
+# Bundled OFL pixel font (bubble/fonts/FONT-PIN.txt): refuse unless the pinned hashes match.
+FONT_SHA="e24256f42e43713d2ea086a1e1669d78b968f5b3cc547e5c157f0606ffa5def1"
+LIC_SHA="86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+[[ "$(shasum -a 256 "$SRC/fonts/Galmuri11.ttf" | cut -d' ' -f1)" == "$FONT_SHA" ]] || { echo "refusing: Galmuri11.ttf hash mismatch" >&2; exit 1; }
+[[ "$(shasum -a 256 "$SRC/fonts/LICENSE-Galmuri.txt" | cut -d' ' -f1)" == "$LIC_SHA" ]] || { echo "refusing: font license hash mismatch" >&2; exit 1; }
+mkdir -p "$APP/Contents/Resources/fonts"
+cp "$SRC/fonts/Galmuri11.ttf" "$SRC/fonts/LICENSE-Galmuri.txt" "$SRC/fonts/FONT-PIN.txt" "$APP/Contents/Resources/fonts/"
+
+codesign --force --sign - --identifier com.haetae.bubble "$APP" >/dev/null 2>&1
+codesign --verify --strict "$APP"
+
+if [[ $CHECK -eq 1 ]]; then
+  echo "check OK: $(du -sh "$APP" | cut -f1) ($(otool -L "$APP/Contents/MacOS/HaetaeBubble" | tail -n +2 | wc -l | tr -d ' ') libs)"
+  exit 0
+fi
+
+mkdir -p "$DEST_DIR"
+chmod 700 "$DEST_DIR"
+rm -rf "$DEST_DIR/$APP_NAME.new"
+cp -R "$APP" "$DEST_DIR/$APP_NAME.new"
+rm -rf "$DEST_DIR/$APP_NAME"
+mv "$DEST_DIR/$APP_NAME.new" "$DEST_DIR/$APP_NAME"
+codesign --verify --strict "$DEST_DIR/$APP_NAME"
+echo "built $DEST_DIR/$APP_NAME ($(du -sh "$DEST_DIR/$APP_NAME" | cut -f1))"

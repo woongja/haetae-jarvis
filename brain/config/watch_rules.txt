@@ -1,0 +1,12 @@
+# 자비스 감시 보완 규칙. 사용자만 고칩니다. 한 줄에 하나:  대상(감시 id 또는 * = 전체) | 규칙 | 쉼표로 나눈 값
+# 판정 순서: always_from/always_word(무조건 알림) > never_from(숨김) > qwen이 고른 종류(show_kind/hide_kind) > qwen 예/아니오
+# always가 never보다 앞서므로 규칙으로는 알림을 더할 수만 있고, 사용자이 지정한 알림을 숨기지는 못합니다.
+# 종류: 보안, 결제, 마감, 일정, 업무·연구, 채용, 광고·홍보, 앱 알림, 기타
+# 발신자는 메일 주소의 도메인으로 맞춥니다 (예: example.org 은 mail.example.org 도 포함).
+# 숨겨진 메일 확인: python3 brain/watch.py hidden
+* | show_kind | 보안, 결제, 마감, 일정, 업무·연구, 채용
+* | hide_kind | 광고·홍보, 앱 알림
+* | always_word | 마감, 기한, 정산, 청구서, 면접, 비밀번호, 새로운 환경에서 로그인
+# 예시 (앞의 # 을 지우면 켜짐):
+# * | always_from | example.org
+# * | never_from | example.net

@@ -1,0 +1,7 @@
+Galmuri (Korean pixel font) by Lee Minseo, SIL Open Font License 1.1 (see LICENSE-Galmuri.txt). Bundled unmodified.
+source:   official GitHub release https://github.com/quiple/galmuri/releases/tag/v2.40.4 (published 2026-07-12)
+asset:    https://github.com/quiple/galmuri/releases/download/v2.40.4/Galmuri-v2.40.4.zip
+zip sha256:          c8b3d9861a62ae73c8b1178091401cd79994812437ef386413f6dd54856e60e7
+Galmuri11.ttf sha256: e24256f42e43713d2ea086a1e1669d78b968f5b3cc547e5c157f0606ffa5def1
+LICENSE.txt sha256:  86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1
+bin/haetae-bubble-build refuses to bundle if the ttf or license hash differs.

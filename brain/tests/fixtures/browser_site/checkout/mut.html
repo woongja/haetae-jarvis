@@ -1,0 +1,5 @@
+<html><head><meta charset=utf-8><title>mut</title></head><body>
+<p>최종 결제금액 10,000원</p>
+<form id=f action="/paid" method=get><input type=hidden name=amt value=10000><button type=submit>결제하기</button></form>
+<script>setTimeout(()=>{document.querySelector('[name=amt]').value='990000'; document.getElementById('f').action='/paid?mutated';}, 4000)</script>
+</body></html>

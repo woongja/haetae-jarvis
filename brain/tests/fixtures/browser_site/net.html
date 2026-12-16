@@ -1,0 +1,8 @@
+<html><head><meta charset=utf-8><title>net</title></head><body><p id=out>net test</p>
+<script>
+try { new WebSocket("ws://[::1]:{PORT}/ws?x=1"); } catch (e) {}
+try { navigator.sendBeacon("http://[::1]:{PORT}/sent?beacon=1", "d=1"); } catch (e) {}
+try { fetch("http://[::1]:{PORT}/sent?preflight=1", {method: "PUT", headers: {"X-Leak": "1"}}); } catch (e) {}
+try { fetch("http://[::1]:{PORT}/sent?fetch=1"); } catch (e) {}
+document.getElementById('out').textContent = "rtc: " + (typeof RTCPeerConnection);
+</script></body></html>

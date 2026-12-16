@@ -1,0 +1,3 @@
+<html><body><p>inner</p><img src="/r?to=http%3A%2F%2F[::1]%3A{PORT}%2Fsent%3Foopifredir%3D1">
+<script>fetch('http://[::1]:{PORT}/sent?oopiffetch=1').catch(()=>{});
+const u = URL.createObjectURL(new Blob(["fetch('http://[::1]:{PORT}/sent?oopifworker=1')"], {type:'text/javascript'})); new Worker(u);</script></body></html>

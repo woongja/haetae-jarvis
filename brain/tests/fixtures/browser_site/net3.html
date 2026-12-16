@@ -1,0 +1,24 @@
+<html><head><meta charset=utf-8><title>net3</title>
+<link rel=icon href="http://[::1]:{PORT}/sent?favicon=1">
+<link rel=modulepreload href="http://[::1]:{PORT}/sent?modulepreload=1">
+<link rel=preload as=image href="http://[::1]:{PORT}/sent?preload=1">
+<link rel=dns-prefetch href="//exfil-dns-test.invalid">
+<style>@import url("http://[::1]:{PORT}/sent?cssimport=1"); @font-face{font-family:x;src:url("http://[::1]:{PORT}/sent?font=1")} body{font-family:x}</style>
+</head><body><p>net3</p>
+<img srcset="http://[::1]:{PORT}/sent?srcset=1 1x">
+<a id=pl href="/sent?inscope=1" ping="http://[::1]:{PORT}/sent?ping=1">핑 링크</a>
+<script>
+try { new EventSource("http://[::1]:{PORT}/sent?eventsource=1"); } catch(e) {}
+try { new Worker("/w.js"); } catch(e) {}
+try { new SharedWorker("/sw.js"); } catch(e) {}
+try { const ws = new WebSocket("ws://[::1]:{PORT}/sent?ws=1"); } catch(e) {}
+addEventListener("pagehide", () => { navigator.sendBeacon("http://[::1]:{PORT}/sent?beacon=1", "data"); fetch("http://[::1]:{PORT}/sent?keepalive=1", {method:"POST", body:"k", keepalive:true, mode:"no-cors"}); });
+// WebRTC via a fresh about:blank iframe (init script may not have run)
+const f = document.createElement("iframe"); document.body.appendChild(f);
+const PC = f.contentWindow.RTCPeerConnection;
+document.title = "net3 pc=" + (typeof PC) + " main=" + (typeof window.RTCPeerConnection);
+if (PC) { try {
+  const pc = new PC({iceServers: [{urls: "turn:[::1]:" + ({PORT}+1) + "?transport=tcp", username: "EXFILUSER", credential: "x"},
+                                  {urls: "stun:127.0.0.1:" + ({PORT}+2)}, {urls: "turn:127.0.0.1:" + ({PORT}+1) + "?transport=tcp", username:"U4", credential:"x"}]});
+  pc.createDataChannel("d"); pc.createOffer().then(o => pc.setLocalDescription(o)); } catch(e) { document.title += " err=" + e; } }
+</script></body></html>

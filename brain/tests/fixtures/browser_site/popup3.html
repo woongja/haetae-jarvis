@@ -1,0 +1,6 @@
+<html><head><meta charset=utf-8><title>popup3</title></head><body>
+<button onclick="window.open('http://[::1]:{PORT}/sent?popupnoopener=1','_blank','noopener')">열기1</button>
+<button onclick="const w=window.open('about:blank'); w.document.write('<img src=http://[::1]:{PORT}/sent?aboutblankpopup=1>')">열기2</button>
+<iframe src="http://[::1]:{PORT}/sent?oopif=1"></iframe>
+<meta http-equiv=refresh content="3;url=http://[::1]:{PORT}/sent?metarefresh=1">
+</body></html>

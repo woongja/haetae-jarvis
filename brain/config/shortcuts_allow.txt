@@ -1,0 +1,13 @@
+# 자비스 can run ONLY these Shortcuts (exact names). Format: <name> | low|confirm
+#   low     = runs at once when you ask ("퇴근 모드 실행해")
+#   confirm = 자비스 asks "~할까요?" first and runs on a plain "응" (always the case after mail/web/screen)
+# Names listed by `shortcuts list` are NOT runnable until added here. Edit by hand.
+# Starter shortcuts (~/Desktop/자비스 단축어/) are added only after you import them, e.g.:
+# 자비스-밝기 | low
+# 자비스-방해금지 | low
+# 자비스-집중모드 | low
+# 자비스-퇴근모드 | confirm
+자비스-밝기 | low
+자비스-방해금지 | low
+자비스-집중모드 | low
+자비스-퇴근모드 | confirm

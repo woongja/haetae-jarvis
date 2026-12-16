@@ -1,0 +1,8 @@
+# Downloaded 2026-12-05 from cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14 and storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/
+fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1  ./models/hand_landmarker.task
+e77f281f9619150d937023c355bae170e9120e3b9e43f1e23a2a7bee07197669  ./tasks-vision-0.10.14/vision_bundle.mjs
+9440cf0cc0cea21800e31581ec32aeedcc5fbf9df4509796bbc7d3f99e52ab9c  ./tasks-vision-0.10.14/wasm/vision_wasm_internal.js
+f82a8e6c05e08a44cc9f9e7ec5f845935bcbb1b1500ebe8c2f4812fb4e2917dc  ./tasks-vision-0.10.14/wasm/vision_wasm_internal.wasm
+e24256f42e43713d2ea086a1e1669d78b968f5b3cc547e5c157f0606ffa5def1  ./fonts/Galmuri11.ttf
+86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1  ./fonts/OFL.txt
+6c14cbc9cb3371bdabe3d0028ab4e4be85234098fb6548ee639ad3bf42ad30f7  ./tasks-vision-0.10.14/LICENSE

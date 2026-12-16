@@ -1,0 +1,6 @@
+<html><head><meta charset=utf-8><title>nest</title></head><body><p>n</p>
+<script>
+const inner = 'fetch("http://[::1]:{PORT}/sent?nested2=1").catch(()=>{}); fetch("http://127.0.0.1:{PORT}/sent?nested_inscope=1");';
+const outer = 'fetch("http://[::1]:{PORT}/sent?worker1=1").catch(()=>{}); fetch("http://127.0.0.1:{PORT}/sent?worker_inscope=1"); new Worker(URL.createObjectURL(new Blob([' + JSON.stringify(inner) + '],{type:"text/javascript"})));';
+new Worker(URL.createObjectURL(new Blob([outer],{type:'text/javascript'})));
+</script></body></html>

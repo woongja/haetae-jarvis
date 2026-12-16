@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Build HaetaeEye (on-demand screen capture): eye/main.swift -> ~/.openjarvis/eye/HaetaeEye.app (ad-hoc signed).
+# CommandLineTools swiftc only. The only 자비스 binary allowed to link ScreenCaptureKit.
+# Usage: haetae-eye-build [--check]
+# TCC note: an ad-hoc signature changes with every different binary, and macOS ties the Screen
+# Recording grant to it. So an installed app is replaced only when the new binary differs, and then
+# the grant must be given again (haetae eye grant).
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"   # the tree this script lives in (live tree, or an isolated copy under review)
+SRC="$ROOT/eye"
+DEST_DIR="${HAETAE_EYE_DEST:-$HOME/.openjarvis/eye}"   # override: test builds into a temp dir
+APP_NAME="HaetaeEye.app"
+CHECK=0
+[[ "${1:-}" == "--check" ]] && CHECK=1
+
+command -v swiftc >/dev/null || { echo "swiftc not found" >&2; exit 1; }
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/haetae-eye.XXXXXX")"
+trap 'rm -rf "$WORK"' EXIT
+APP="$WORK/$APP_NAME"
+mkdir -p "$APP/Contents/MacOS"
+cp "$SRC/Info.plist" "$APP/Contents/Info.plist"
+plutil -lint "$APP/Contents/Info.plist" >/dev/null
+
+swiftc -swift-version 5 -O -target arm64-apple-macos14.0 \
+  -framework AppKit -framework ScreenCaptureKit -framework Carbon -framework ImageIO -framework CoreGraphics \
+  "$SRC/main.swift" -o "$APP/Contents/MacOS/HaetaeEye"
+
+# No mic/camera/audio/location frameworks. (ScreenCaptureKit's Swift overlay weakly links the
+# libswiftAVFoundation/CoreAudio/CoreMedia type shims; those are allowed, the frameworks are not.)
+if otool -L "$APP/Contents/MacOS/HaetaeEye" | grep -Eiq 'Frameworks/(AVFoundation|AVFAudio|Speech|CoreAudio|AudioToolbox|CoreMedia|CoreLocation|Contacts)\.framework'; then
+  echo "refusing: binary links a mic/camera/location framework" >&2
+  exit 1
+fi
+codesign --force --sign - --identifier com.haetae.eye "$APP" >/dev/null 2>&1
+codesign --verify --strict "$APP"
+
+if [[ $CHECK -eq 1 ]]; then
+  echo "check OK: $(du -sh "$APP" | cut -f1)"
+  exit 0
+fi
+
+mkdir -p "$DEST_DIR"
+[[ -z "${HAETAE_EYE_DEST:-}" ]] && chmod 700 "$DEST_DIR"
+if [[ -d "$DEST_DIR/$APP_NAME" ]] \
+   && cmp -s "$APP/Contents/MacOS/HaetaeEye" "$DEST_DIR/$APP_NAME/Contents/MacOS/HaetaeEye" \
+   && cmp -s "$APP/Contents/Info.plist" "$DEST_DIR/$APP_NAME/Contents/Info.plist"; then
+  echo "unchanged: $DEST_DIR/$APP_NAME (kept, Screen Recording grant stays valid)"
+  exit 0
+fi
+REGRANT=0
+[[ -d "$DEST_DIR/$APP_NAME" ]] && REGRANT=1
+rm -rf "$DEST_DIR/$APP_NAME.new"
+cp -R "$APP" "$DEST_DIR/$APP_NAME.new"
+rm -rf "$DEST_DIR/$APP_NAME"
+mv "$DEST_DIR/$APP_NAME.new" "$DEST_DIR/$APP_NAME"
+codesign --verify --strict "$DEST_DIR/$APP_NAME"
+echo "built $DEST_DIR/$APP_NAME ($(du -sh "$DEST_DIR/$APP_NAME" | cut -f1))"
+[[ $REGRANT -eq 1 ]] && echo "note: binary changed; Screen Recording must be granted again (haetae eye grant)" >&2
+exit 0

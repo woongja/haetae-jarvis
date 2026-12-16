@@ -1,0 +1,231 @@
+#!/usr/bin/env bash
+# haetae: Haetae-JARVIS command line. Runs OpenJarvis (openjarvis/) with secrets from ../.env loaded.
+# Usage:
+#   haetae setup [--dry-run]     (first install: checks, uv sync, ~/.openjarvis, .env from .env.example, brain launchd agent; idempotent)
+#   haetae holo start|stop|status|mute|unmute   (Holodesk voice + HUD server, launchd com.haetae.holodesk)
+#   haetae msgwatch install|uninstall|status|doctor   (iMessage "승인/거절 <code>" watcher, launchd com.haetae.msgwatch)
+#   haetae appctl install|uninstall|check|sync   (Accessibility helper for live mode and app control, com.haetae.appctl)
+#   haetae flag list | on|off <name>   (feature switch files in ~/.openjarvis/brain: browser, live, live-t2)
+#   haetae stop                  (모두 정지 via Holodesk)
+#   haetae ask "..." | haetae chat [--voice] | haetae doctor --jarvis   (OpenJarvis, local qwen3:8b)
+#   haetae doctor [--json]        (자비스 전체 점검, Korean summary, exit 1 if anything is red; brain/ops.py)
+#   haetae approvals [repair]     (list pending items or expire all when repairing a corrupt inbox)
+#   haetae stats                  (24h/7d latency and reported cost)
+#   haetae ops logrotate|archive [--apply]|backup|watchdog [--reset]|install|uninstall|status
+#                                   (housekeeping jobs; brain/ops.py, launchd via brain/ops_schedule.py)
+#   haetae brain start|stop|status|ask "..."|rotate|notifications|listen|memory ...|install-autostart|uninstall-autostart
+#                                   (Claude brain daemon, brain/brain.py)
+#   haetae brief [--now] [--text-only] [--tts-to DIR] | brief install|uninstall|status
+#                                   (morning briefing on first unlock 05:00-13:00 KST; brief status = last date, watcher, next window)
+#   haetae reminders list|cancel <id>|add "YYYY-MM-DD HH:MM" "<reason>"
+#                                   (timed reminders, iMessage at the set time; brain/reminders.py)
+#   haetae browser login [domain]|doctor  (browser task profile: log in by hand, optionally at https://<domain>/; check setup)
+#   haetae tasks list|show <id>|cancel <id>|resume <id>
+#                                   (per-task orchestrators started by the brain; brain/tasks.py)
+#   haetae eval [--quick|--full] [--filter X] [--max-runs N] [--force]
+#                                   (golden evals: quick = code invariants, full = Haiku with a budget; brain/evals/)
+#   haetae google-fetch [--force] (refresh Google snapshot, read-only)
+#   haetae google auth [--no-open] | status | enable | disable   (Gmail/Calendar write tools, user consent)
+#   haetae phone doctor|test-ax|test-audio|watch [--dry-run]|call [--brief]|install|uninstall|status
+#                                   (FaceTime Audio calls with the iPhone, brain/phone.py)
+#   haetae bubble install|uninstall|start|stop|status|build
+#                                   (floating 자비스 orb top-left + text chat; launchd com.haetae.bubble; bubble/bubblectl.py)
+#   haetae eye install|uninstall|start|stop|status|grant|build|sync
+#                                   (on-demand screen capture over ~/.openjarvis/eye/eye.sock; launchd com.haetae.eye)
+#   haetae talk [--text "..."] [--tts-to DIR] [--no-tts]
+#                                   (voice on the Claude brain; falls back to qwen3:8b)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
+
+setup() {
+  # haetae setup [--dry-run]: safe to run again; never overwrites .env, USER.md or an existing install.
+  local dry=0 warn=0
+  [[ "${1:-}" == "--dry-run" ]] && dry=1
+  run() { if [[ $dry -eq 1 ]]; then echo "  [dry-run] $*"; else "$@"; fi; }
+  ok() { echo "  ok    $*"; }
+  bad() { echo "  !!    $*"; warn=1; }
+  echo "Haetae-JARVIS setup ($ROOT)"
+  [[ "$(uname -s)" == "Darwin" ]] && ok "macOS $(sw_vers -productVersion 2>/dev/null)" || { bad "macOS only"; return 1; }
+  [[ "$(uname -m)" == "arm64" ]] && ok "Apple Silicon" || bad "not Apple Silicon (untested)"
+  command -v python3 >/dev/null && ok "python3 $(python3 -c 'import sys; print(sys.version.split()[0])')" || { bad "python3 missing"; return 1; }
+  if command -v claude >/dev/null; then
+    if claude auth status --text >/dev/null 2>&1; then ok "claude CLI logged in"; else bad "claude CLI not logged in: run 'claude' once and sign in (Pro or Max)"; fi
+  else
+    bad "claude CLI missing: https://docs.anthropic.com/en/docs/claude-code"; return 1
+  fi
+  command -v uv >/dev/null && ok "uv $(uv --version 2>/dev/null | cut -d' ' -f2)" || { bad "uv missing: brew install uv"; return 1; }
+  echo "- dependencies (uv sync in openjarvis/)"
+  (cd "$ROOT/openjarvis" && run uv sync) || { bad "uv sync failed"; return 1; }
+  echo "- state folders"
+  run mkdir -p "$HOME/.openjarvis/brain"
+  run chmod 700 "$HOME/.openjarvis" "$HOME/.openjarvis/brain"
+  if [[ -f "$ROOT/.env" ]]; then ok ".env exists (left as is)"; else
+    run cp "$ROOT/.env.example" "$ROOT/.env"; run chmod 600 "$ROOT/.env"; ok ".env created from .env.example"; fi
+  if [[ -f "$HOME/.openjarvis/USER.md" ]]; then ok "~/.openjarvis/USER.md exists (left as is)"; else
+    run cp "$ROOT/brain/workspace/USER.example.md" "$HOME/.openjarvis/USER.md"; ok "USER.md created (edit ~/.openjarvis/USER.md)"; fi
+  echo "- brain daemon (launchd com.haetae.brain)"
+  run python3 "$ROOT/brain/brain.py" install-autostart || bad "brain install failed (see ~/.openjarvis/brain/)"
+  echo
+  echo "Next:"
+  echo "  1. Put your keys in $ROOT/.env (HAETAE_LANG=ko|en, ElevenLabs, phone number). Only there."
+  echo "  2. bin/haetae doctor          # health check"
+  echo "  3. bin/haetae brain ask \"안녕\"  # first answer"
+  echo "  4. Optional features: see README (voice, bubble, Google, brief, browser, live, iMessage approval)."
+  [[ $warn -eq 0 ]] || echo "Some checks need attention (!! above)."
+  return 0
+}
+
+flag() {
+  # haetae flag list | on <name> | off <name>  (feature switches are plain files; absent = off)
+  local dir="$HOME/.openjarvis/brain" f=""
+  case "${2:-}" in
+    browser) f="browser.enabled" ;; live) f="live.enabled" ;; live-t2) f="live.t2" ;;
+  esac
+  case "${1:-list}" in
+    list)
+      for n in browser live live-t2; do
+        case $n in browser) f=browser.enabled ;; live) f=live.enabled ;; live-t2) f=live.t2 ;; esac
+        [[ -e "$dir/$f" ]] && echo "$n: on" || echo "$n: off"
+      done ;;
+    on)  [[ -n "$f" ]] || { echo "usage: haetae flag on|off browser|live|live-t2" >&2; return 2; }
+         mkdir -p "$dir" && touch "$dir/$f" && chmod 600 "$dir/$f" && echo "${2}: on" ;;
+    off) [[ -n "$f" ]] || { echo "usage: haetae flag on|off browser|live|live-t2" >&2; return 2; }
+         rm -f "$dir/$f" && echo "${2}: off" ;;
+    *) echo "usage: haetae flag list | on|off browser|live|live-t2" >&2; return 2 ;;
+  esac
+}
+
+case "${1:-}" in
+  setup) shift; setup "$@"; exit $? ;;
+  flag) shift; flag "$@"; exit $? ;;
+  appctl)
+    # haetae appctl install|uninstall|check|sync  (Accessibility helper, launchd com.haetae.appctl; brain/app_ctl.py)
+    shift
+    exec python3 "$ROOT/brain/app_ctl.py" "$@"
+    ;;
+  msgwatch)
+    # haetae msgwatch install|uninstall|status|doctor  (brain/msgwatch.py; Full Disk Access only for its own Python copy)
+    shift
+    exec python3 "$ROOT/brain/msgwatch.py" "$@"
+    ;;
+  stop) exec python3 "$(dirname "$(realpath "$0")")/../holodesk/ctl.py" estop ;;
+  approvals) exec python3 "$ROOT/brain/tasks.py" "$@" ;;
+  stats) exec python3 "$ROOT/brain/measurements.py" ;;
+  doctor)
+    # haetae doctor [--json] -> 자비스 점검 (brain/ops.py). OpenJarvis's own doctor: haetae doctor --jarvis
+    if [[ "${2:-}" != "--jarvis" ]]; then
+      shift
+      exec python3 "$ROOT/brain/ops.py" doctor "$@"
+    fi
+    ;;
+  ops)
+    shift
+    case "${1:-}" in
+      install|uninstall|status) exec python3 "$ROOT/brain/ops_schedule.py" "$1" ;;
+    esac
+    exec python3 "$ROOT/brain/ops.py" "$@"
+    ;;
+  brain)
+    shift
+    # The brain never needs OpenJarvis secrets, so .env is not loaded here.
+    if [[ "${1:-}" == "ask" ]]; then
+      shift
+      rc=0
+      python3 "$ROOT/brain/brain.py" ask "$@" || rc=$?
+      # 3 = daemon unreachable, 4 = claude returned an error -> local qwen3:8b
+      if [[ $rc -eq 3 || $rc -eq 4 ]]; then
+        echo "[brain 사용 불가: 로컬 qwen3:8b로 답합니다]" >&2
+        exec "$0" ask "$@"
+      fi
+      exit $rc
+    fi
+    exec python3 "$ROOT/brain/brain.py" "$@"
+    ;;
+  dev)
+    # haetae dev show|merge|drop <task-id>  (code tasks: diff, merge --ff-only/--no-ff never push, drop; brain/dev.py)
+    shift
+    exec python3 "$ROOT/brain/dev.py" "$@"
+    ;;
+  reminders)
+    # haetae reminders list | cancel <id> | add "YYYY-MM-DD HH:MM" "<reason>"  (timed reminders, brain/reminders.py)
+    shift
+    exec python3 "$ROOT/brain/reminders.py" "$@"
+    ;;
+  browser)
+    # haetae browser login [domain] | doctor  (자비스 전용 Chrome 프로필; domain = 검증된 eTLD+1, 고위험 제외; brain/browser_gate.py)
+    shift
+    exec python3 "$ROOT/brain/browser_gate.py" "$@"
+    ;;
+  bubble)
+    # haetae bubble install|uninstall|start|stop|status|build  (floating orb app, bubble/bubblectl.py; no secrets needed)
+    shift
+    exec python3 "$ROOT/bubble/bubblectl.py" "$@"
+    ;;
+  eye)
+    # haetae eye install|uninstall|start|stop|status|grant|build|sync  (on-demand screen capture, eye/eyectl.py)
+    shift
+    exec python3 "$ROOT/eye/eyectl.py" "$@"
+    ;;
+  tasks)
+    # haetae tasks list | show <id> | cancel <id>  (per-task orchestrators, brain/tasks.py)
+    shift
+    exec python3 "$ROOT/brain/tasks.py" "$@"
+    ;;
+  eval)
+    # haetae eval [--quick|--full] [--filter X] [--max-runs N]  (golden evals, harness P4; brain/evals/runner.py)
+    shift
+    exec python3 -I "$ROOT/brain/evals/runner.py" "$@"
+    ;;
+  google)
+    # haetae google auth [--no-open] | status | enable | disable   (Gmail/Calendar write: brain/gworkspace.py)
+    shift
+    exec python3 "$ROOT/brain/gworkspace.py" "$@"
+    ;;
+  google-fetch)
+    # Read-only Google snapshot (calendar, Gmail, Tasks). Needs OAuth files only, not .env.
+    shift
+    cd "$ROOT/openjarvis"
+    exec uv run --no-dev python "$ROOT/brain/google_fetch.py" "$@"
+    ;;
+  brief)
+    # haetae brief install|uninstall|status  -> launchd agents (unlock watcher, 30-min fetch)
+    case "${2:-}" in
+      status) python3 "$ROOT/brain/wake.py" --status; exec python3 "$ROOT/brain/schedule.py" status ;;
+      install|uninstall) exec python3 "$ROOT/brain/schedule.py" "$2" ;;
+    esac
+    ;;
+esac
+
+if [[ -f "$ROOT/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$ROOT/.env"
+  set +a
+fi
+cd "$ROOT/openjarvis"
+
+if [[ "${1:-}" == "brief" ]]; then
+  shift
+  exec uv run --no-dev python "$ROOT/brain/brief.py" "$@"
+fi
+
+if [[ "${1:-}" == "phone" ]]; then
+  shift
+  exec uv run --no-dev python "$ROOT/brain/phone.py" "$@"
+fi
+
+if [[ "${1:-}" == "holo" ]]; then
+  shift
+  exec python3 "$ROOT/holodesk/ctl.py" "$@"
+fi
+
+if [[ "${1:-}" == "talk" ]]; then
+  shift
+  exec uv run --no-dev python "$ROOT/brain/voice.py" "$@"
+fi
+
+if [[ "${1:-}" == "doctor" && "${2:-}" == "--jarvis" ]]; then
+  exec uv run --no-dev jarvis doctor "${@:3}"
+fi
+
+exec uv run --no-dev jarvis "$@"

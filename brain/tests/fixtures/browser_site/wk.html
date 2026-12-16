@@ -1,0 +1,8 @@
+<html><head><meta charset=utf-8><title>wk</title></head><body><p>workers</p>
+<script>
+const code = "fetch('/r?to=' + encodeURIComponent('http://[::1]:{PORT}/sent?workerredir=1')); fetch('http://[::1]:{PORT}/sent?worker=1');";
+const u = URL.createObjectURL(new Blob([code], {type: 'text/javascript'}));
+try { new Worker(u); } catch (e) {}
+try { new SharedWorker(u); } catch (e) {}
+try { window.open('/r?to=' + encodeURIComponent('http://[::1]:{PORT}/sent?popupredir=1')); } catch (e) {}
+</script></body></html>

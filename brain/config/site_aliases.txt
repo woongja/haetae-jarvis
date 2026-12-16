@@ -1,0 +1,57 @@
+# Spoken site names -> registrable domains (or exact hosts). Format: <name> <domain> [<domain> ...]
+# Used by intent binding (brain/intent.py via macactions.user_named_host).
+# Daemon-owned config: search results never add names. A name matches its domain itself or www.<domain>
+# only (a sub-site such as sites.google.com needs its own exact entry).
+네이버 naver.com
+네이버쇼핑 shopping.naver.com naver.com
+구글 google.com google.co.kr
+유튜브 youtube.com
+쿠팡 coupang.com
+카카오 kakao.com
+깃허브 github.com
+인스타 instagram.com
+인스타그램 instagram.com
+노션 notion.so
+지메일 mail.google.com
+코레일 letskorail.com
+레츠코레일 letskorail.com
+srt srail.or.kr
+SRT srail.or.kr
+캐치테이블 catchtable.co.kr
+배민 baemin.com
+배달의민족 baemin.com
+11번가 11st.co.kr
+G마켓 gmarket.co.kr
+지마켓 gmarket.co.kr
+무신사 musinsa.com
+야놀자 yanolja.com
+여기어때 goodchoice.kr
+인터파크 interpark.com
+컬리 kurly.com
+마켓컬리 kurly.com
+옥션 auction.co.kr
+예스24 yes24.com
+교보문고 kyobobook.co.kr
+알라딘 aladin.co.kr
+메가박스 megabox.co.kr
+롯데시네마 lottecinema.co.kr
+쓱 ssg.com
+SSG ssg.com
+ssg ssg.com
+신세계몰 ssg.com
+CGV cgv.co.kr
+cgv cgv.co.kr
+씨지브이 cgv.co.kr
+coupang coupang.com
+naver naver.com
+google google.com google.co.kr
+youtube youtube.com
+kakao kakao.com
+instagram instagram.com
+github github.com
+notion notion.so
+gmail mail.google.com
+korail letskorail.com
+catchtable catchtable.co.kr
+daum daum.net
+다음사이트 daum.net

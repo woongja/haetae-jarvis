@@ -1,0 +1,16 @@
+Haetae-JARVIS (해태 자비스)
+Copyright 2026 The Haetae-JARVIS Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software from OpenJarvis
+(https://github.com/open-jarvis/OpenJarvis), Copyright 2025 The OpenJarvis Authors,
+licensed under the Apache License, Version 2.0. The vendored copy lives in openjarvis/
+together with its original LICENSE. Files in openjarvis/ may have been modified.
+
+Third-party data and assets bundled in this repository keep their own licenses:
+- brain/config/public_suffix_list.dat: Public Suffix List (https://publicsuffix.org/),
+  Mozilla Public License 2.0.
+- bubble/fonts/: Galmuri font, SIL Open Font License 1.1 (see bubble/fonts/LICENSE-Galmuri.txt).
+- holodesk/vendor/tasks-vision-0.10.14 and holodesk/vendor/models: MediaPipe (Google), Apache License 2.0.
+- holodesk/vendor/fonts: Galmuri font, SIL Open Font License 1.1 (see OFL.txt).
