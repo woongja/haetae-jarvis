@@ -1,4 +1,4 @@
-// 자비스 Holodesk — 에어터치 제스처 상태 기계 (순수 JS, DOM 없음).
+// 해태 Holodesk — 에어터치 제스처 상태 기계 (순수 JS, DOM 없음).
 // node --test holodesk/test/gesture.test.mjs 로 검증한다.
 //
 // 누르기(press)와 잡기(grab)의 구분:

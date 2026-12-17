@@ -1912,7 +1912,7 @@ class VoiceApprovalTwoStep(VoiceApproval):
         self.assertTrue(out.get("confirm"))
         self.assertIn("send_mail", out["say"])
         self.assertEqual(T.load_approval(tool["id"])["status"], "pending")
-        out = T.approve_voice(None, "approve", now=110.0)              # "자비스 승인" within 30 s
+        out = T.approve_voice(None, "approve", now=110.0)              # "해태 승인" within 30 s
         self.assertTrue(out["ok"], out)
         self.assertEqual(T.load_approval(tool["id"])["approved_via"], "holo-voice")
 
@@ -2018,7 +2018,7 @@ HandoffResume.FakeSession = Daemon.FakeSession
 class FakeEye:
     """eye.sock stand-in: front -> app name; capture -> writes a JPEG and returns its path."""
 
-    def __init__(self, app="Safari", capture_ok=True, reason="no_permission", jpeg_dir=None, title="자비스 설계 노트"):
+    def __init__(self, app="Safari", capture_ok=True, reason="no_permission", jpeg_dir=None, title="해태 설계 노트"):
         import socket as _s
         import tempfile as _tf
         import threading as _th
@@ -3223,7 +3223,7 @@ class SelfRepair(Base):
     def test_no_self_submit_or_incident(self):
         import heal
         m = self.manager()
-        for name in ("self", " SELF ", "자비스"):
+        for name in ("self", " SELF ", "해태"):
             self.assertIsNone(self.D.repo_for(name))
             self.assertIsNone(m.submit({"title": "a", "body": "b", "profile": "dev", "repo": name}, now=NOW))
         incidents = T.STORE.parent / "incidents.jsonl"

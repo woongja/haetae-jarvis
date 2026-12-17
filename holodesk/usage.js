@@ -1,4 +1,4 @@
-// 자비스 Holodesk — Claude 사용량 표시 로직 (DOM 없음, node 로 테스트 가능).
+// 해태 Holodesk — Claude 사용량 표시 로직 (DOM 없음, node 로 테스트 가능).
 // 서버측 collect_usage.staleness()/effective_pct() 와 같은 기준: 창 초기화 시각이 지나면 0% 간주, 30분 넘게 갱신 없으면 오래됨.
 
 export const STALE_MIN = 30;

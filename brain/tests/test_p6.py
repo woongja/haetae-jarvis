@@ -184,7 +184,7 @@ class Main(BrainBase):
         new = out["hookSpecificOutput"]["updatedToolOutput"]
         nonce = H.brain_nonce("sess-1", self.state)
         self.assertEqual(new["query"], "q")
-        self.assertTrue(new["results"][0].startswith("[자비스 표식]"))
+        self.assertTrue(new["results"][0].startswith("[해태 표식]"))
         self.assertTrue(new["results"][-1].endswith(f"{nonce}>>>"))
         self.assertNotEqual(nonce, H.brain_nonce("sess-2", self.state))
         self.assertEqual(self.trace()[-1]["decision"], "label")

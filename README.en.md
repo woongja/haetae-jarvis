@@ -1,8 +1,16 @@
-[한국어](README.md) · **English**
+<p align="center">
+  <img src="docs/banner-en.png" alt="Haetae" width="100%">
+</p>
 
-# Haetae-JARVIS (해태 자비스)
+<p align="center">
+  Language: <a href="README.md">한국어</a> | <b>English</b>
+</p>
 
-**A personal assistant harness that sees, listens, and acts for you**
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/platform-macOS-lightgrey.svg" alt="Platform: macOS">
+  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/built%20on-Claude%20Code-d97757.svg" alt="Built on Claude Code"></a>
+</p>
 
 > Built Korean-first. An English setting (`HAETAE_LANG=en`) exists, but only part of it is translated.
 
@@ -13,7 +21,7 @@
 
 | Feature | Description |
 |---|---|
-| Voice conversation | Call it with a wake word; interrupt it mid-sentence and speak again |
+| Voice conversation | Call it with the wake word "Haetae" (해태); interrupt it mid-sentence and speak again |
 | Research tasks | Researches the web as a separate task and saves the results as files |
 | Mail & calendar | Sorts and summarizes mail, checks your schedule; sending and writing run only after approval |
 | Morning briefing | Reads today's schedule and mail aloud the first time you unlock the Mac in the morning |
@@ -24,8 +32,8 @@
 | Memory | Keeps facts from conversations as an Obsidian graph, confirmed only after approval |
 | Emergency stop | Hold ⌃⌥⌘ for 1 second and every task stops at once |
 
-### Examples (Jarvis)
-- "자비스, 오늘 일정 뭐야?" (Jarvis, what's on my schedule today?)
+### Examples (Haetae)
+- "해태야, 오늘 일정 뭐야?" (Haetae, what's on my schedule today?)
 - "AI 에이전트 하네스 조사해줘" (Research AI agent harnesses.)
 - "안 읽은 메일 정리해줘" (Sort my unread mail.)
 - "코레일에서 부산 가는 표 찾아줘" (Find a train ticket to Busan on Korail.)
@@ -37,7 +45,7 @@
 
 If an assistant reads your mail, browses the web and moves your Mac, the biggest worry is
 "What if one strange e-mail tricks it into doing something it shouldn't?"
-Haetae-JARVIS guards against that like this.
+Haetae guards against that like this.
 
 ### 🛡 Inside — the assistant can't cross the line on its own
 - **The AI can't press the button.** The AI only proposes ("Shall I do this?"); fixed rules (code) decide whether it actually happens. There is no path for the AI to approve itself.
@@ -107,4 +115,4 @@ Voice conversation · Research tasks · Mail & calendar · Morning briefing · B
 - It's experimental, so every feature has an on/off switch, and risky features are off by default.
 
 ## License
-Apache-2.0. Based on [OpenJarvis](https://github.com/open-jarvis/OpenJarvis) (Apache-2.0). See LICENSE and NOTICE for details.
+[Apache-2.0](LICENSE)

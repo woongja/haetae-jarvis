@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 자율 관찰(Watchlist) W1: 알림만. Stdlib only, no .env, no Claude tokens.
+"""해태 자율 관찰(Watchlist) W1: 알림만. Stdlib only, no .env, no Claude tokens.
 
 launchd com.haetae.watch (StartInterval 900) -> python3 run_job.py watch run
   watch.py run       one pass (launchd)

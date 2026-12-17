@@ -1,4 +1,4 @@
-"""Shared path guard for 자비스 (stdlib only). Use it for EVERY "is this path inside / outside that folder" check.
+"""Shared path guard for 해태 (stdlib only). Use it for EVERY "is this path inside / outside that folder" check.
 
 Why: the Mac's APFS volume is case-insensitive and normalisation-insensitive, so "~/Desktop/HAETAE/x"
 and "~/Desktop/haetae/x" are the same file. A plain string or Path comparison (startswith,

@@ -35,7 +35,7 @@ SECRET_GLOBS = (".env", ".env.*", "*.pem", "*.key", "id_*", "*credentials*", "*s
                 ".netrc", ".npmrc", ".pypirc")
 
 
-SELF_NAMES = ("self", "자비스")
+SELF_NAMES = ("self", "해태")
 CODE_GIT_DIR = Path.home() / ".openjarvis" / "haetae-code.git"   # ops.py code snapshots (work tree = ROOT)
 # self-repair diffs touching these need an SMS-code approval only (no voice); read-back says "보안 코드 변경"
 PROTECTED = ("brain/harness.py", "brain/pathguard.py", "brain/intent.py", "brain/steer.py", "brain/tasks.py",
@@ -220,7 +220,7 @@ def commit(task_id: str, repo: Path) -> dict:
         return {"files": 0, "stat": "", "committed": False}
     wt_git(task_id, repo, ["add", "-A", "--", "."] + [f":(exclude,glob)**/{g}" for g in SECRET_GLOBS]
            + [":(exclude,glob)**/.git", ":(exclude,glob)**/.git/**"])
-    r = wt_git(task_id, repo, ["-c", "user.name=자비스", "-c", "user.email=haetae@localhost", "commit", "-q",
+    r = wt_git(task_id, repo, ["-c", "user.name=해태", "-c", "user.email=haetae@localhost", "commit", "-q",
                                "--no-verify", "-m", f"haetae task {task_id}"])
     return {**summary(task_id, repo), "committed": r.returncode == 0}
 
@@ -275,7 +275,7 @@ def merge(task_id: str, repo: Path) -> tuple[bool, str]:
     if r.returncode != 0:
         if not allowed(target):
             return False, "dev disabled or sandbox unverified"
-        r = git(["-c", "user.name=자비스", "-c", "user.email=haetae@localhost", "merge", "--no-ff", "--no-edit",
+        r = git(["-c", "user.name=해태", "-c", "user.email=haetae@localhost", "merge", "--no-ff", "--no-edit",
                  branch(task_id)], repo)
         if r.returncode != 0:
             git(["merge", "--abort"], repo)

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="b1"/><feGaussianBlur stdDeviation="9" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <!-- mane: neon zig-zag crown -->
+    <path stroke="#c084fc" stroke-width="3.2" d="M58 150 L44 124 L66 116 L56 88 L84 88 L84 60 L108 72 L128 44 L148 72 L172 60 L172 88 L200 88 L190 116 L212 124 L198 150 L214 176 L188 182 L190 208 L164 200"/>
+    <path stroke="#c084fc" stroke-width="3.2" d="M58 150 L42 176 L68 182 L66 208 L92 200"/>
+    <!-- horn -->
+    <path stroke="#f472b6" stroke-width="3.6" d="M120 92 L128 26 L136 92"/>
+    <!-- face shield -->
+    <path stroke="#22d3ee" stroke-width="4" d="M128 92 L170 106 L180 146 L164 188 L128 208 L92 188 L76 146 L86 106 Z"/>
+    <!-- brows -->
+    <path stroke="#22d3ee" stroke-width="4" d="M92 126 L120 136 M164 126 L136 136"/>
+    <!-- eyes -->
+    <path stroke="#f472b6" stroke-width="4.2" d="M98 146 L118 150 M158 146 L138 150"/>
+    <!-- nose -->
+    <path stroke="#22d3ee" stroke-width="3.4" d="M118 162 L138 162 L128 172 Z"/>
+    <!-- mouth + fangs -->
+    <path stroke="#22d3ee" stroke-width="3.4" d="M104 180 L128 190 L152 180"/>
+    <path stroke="#e0f2fe" stroke-width="3" d="M112 183 L116 194 M144 183 L140 194"/>
+    <!-- core gem -->
+    <path stroke="#f472b6" stroke-width="3" d="M128 106 L133 116 L128 124 L123 116 Z"/>
+  </g>
+</svg>

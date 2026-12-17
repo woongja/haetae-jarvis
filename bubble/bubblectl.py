@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""haetae bubble install|uninstall|start|stop|status|build  (floating 자비스 orb, launchd com.haetae.bubble)
+"""haetae bubble install|uninstall|start|stop|status|build  (floating 해태 orb, launchd com.haetae.bubble)
 
 install   build if missing, write ~/Library/LaunchAgents/com.haetae.bubble.plist, load it (starts now + at login)
 uninstall unload and remove the plist (the app stays in ~/.openjarvis/bubble; delete it by hand if wanted)
@@ -98,7 +98,7 @@ def cmd_install() -> int:
         _lc("bootout", f"{domain()}/{LABEL}")
     if bootstrap() != 0:
         return 1
-    print(f"자비스 버블 설치 완료: 로그인할 때마다 화면 왼쪽 위에 떠요 (로그: {LOG})")
+    print(f"해태 버블 설치 완료: 로그인할 때마다 화면 왼쪽 위에 떠요 (로그: {LOG})")
     return 0
 
 
@@ -107,7 +107,7 @@ def cmd_uninstall() -> int:
         _lc("bootout", f"{domain()}/{LABEL}")
     if PLIST.exists():
         PLIST.unlink()
-    print("자비스 버블 자동 시작을 껐어요 (앱은 ~/.openjarvis/bubble 에 남아 있어요)")
+    print("해태 버블 자동 시작을 껐어요 (앱은 ~/.openjarvis/bubble 에 남아 있어요)")
     return 0
 
 
@@ -124,7 +124,7 @@ def cmd_start() -> int:
             return 1
     elif bootstrap() != 0:
         return 1
-    print("자비스 버블 시작")
+    print("해태 버블 시작")
     return 0
 
 
@@ -133,7 +133,7 @@ def cmd_stop() -> int:
         print("실행 중인 버블 에이전트가 없어요")
         return 0
     _lc("bootout", f"{domain()}/{LABEL}")
-    print("자비스 버블 종료 (다음 로그인 때 다시 떠요; 아예 끄려면 haetae bubble uninstall)")
+    print("해태 버블 종료 (다음 로그인 때 다시 떠요; 아예 끄려면 haetae bubble uninstall)")
     return 0
 
 

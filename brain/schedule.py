@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""launchd agents for 자비스 Google data (stdlib only, no secrets in the plists).
+"""launchd agents for 해태 Google data (stdlib only, no secrets in the plists).
 
   schedule.py install     write + bootstrap both agents
   schedule.py uninstall   bootout + remove both

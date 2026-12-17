@@ -1,4 +1,4 @@
-"""자비스 call requests (통화 요청): the brain asks, the trusted daemon texts the user. Stdlib only.
+"""해태 call requests (통화 요청): the brain asks, the trusted daemon texts the user. Stdlib only.
 
 The brain cannot send anything itself. When it has something worth telling the user it ends its
 answer with
@@ -6,13 +6,13 @@ answer with
 The daemon strips the tag from what is spoken/shown and calls handle(): the reason is sanitized,
 deduplicated (same reason within 10 min), queued in ~/.openjarvis/brain/call_requests.jsonl and
 sent as an iMessage from this Mac's Messages app:
-    "자비스: <reason> — 통화 가능하실 때 전화 주세요."
+    "해태: <reason> — 통화 가능하실 때 전화 주세요."
 The recipient is ALWAYS MY_PHONE_NUMBER from .env (read here, only that key). Nothing from the
 model can change it. Turns that touched mail/calendar/web/subagent output still may request,
 but the reason gets a source prefix ("[메일·일정 기반]" / "[작업·웹 기반]").
 Sending starts only after one successful `haetae phone request-test` (it creates
 ~/.openjarvis/brain/callreq.enabled); before that requests are queued but not texted.
-When the user next calls 자비스, the phone greeting reads the pending reasons and marks them
+When the user next calls 해태, the phone greeting reads the pending reasons and marks them
 delivered (pending(), mark_delivered()). holodesk/data/requests.json mirrors the pending count.
 No rate limit (user's choice, 2026-12-05).
 """
@@ -128,7 +128,7 @@ def my_number(env_path: Path | None = None) -> str | None:
 
 
 def message_text(reason: str) -> str:
-    return f"자비스: {reason}{SUFFIX}"
+    return f"해태: {reason}{SUFFIX}"
 
 
 def _as_string(s: str) -> str:

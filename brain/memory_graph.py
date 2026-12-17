@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 graph memory (stdlib only). Atomic Obsidian notes + [[wikilinks]] as edges.
+"""해태 graph memory (stdlib only). Atomic Obsidian notes + [[wikilinks]] as edges.
 
 Layout (inside the vault, brain/workspace/):
   memory/notes/<id>.md                    confirmed global notes (person / project / topic / decision ...)
@@ -1643,7 +1643,7 @@ def is_personal_candidate(text: str) -> bool:
 
 def task_episode(rec: dict) -> str:
     title = clean_fact(re.sub(r"[\[\]|<>#^]", " ", str(rec.get("title", ""))))[:60] or "제목 없음"
-    return f"'{title}' 작업을 자비스에 맡겼다 (결과는 Haetae Results 폴더, haetae tasks show {rec.get('id', '')})"
+    return f"'{title}' 작업을 해태에 맡겼다 (결과는 Haetae Results 폴더, haetae tasks show {rec.get('id', '')})"
 
 
 def quarantine_candidates(rec: dict, facts: list[str], tainted: bool) -> list[str]:

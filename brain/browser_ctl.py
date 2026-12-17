@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 browser controller v3: our own stdio MCP server on Playwright Python (no @playwright/mcp).
+"""해태 browser controller v3: our own stdio MCP server on Playwright Python (no @playwright/mcp).
 
 Runs in its own venv (~/.openjarvis/browser-ctl/venv, playwright==1.65.2 hash-pinned, files verified
 against a manifest at start) and drives the INSTALLED Chrome (channel="chrome") with the dedicated

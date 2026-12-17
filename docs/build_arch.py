@@ -3,7 +3,7 @@ import html, pathlib, subprocess
 
 T = {
  "ko": dict(
-  io="입출력", io_items=[("음성","Holodesk · 웨이크워드"),("HUD","말풍선 · 승인 카드"),("전화","FaceTime 오디오"),("문자","iMessage 승인 코드"),("CLI","터미널 명령"),("화면","Eye · 실시간 동행")],
+  io="입출력", io_items=[("음성","Holodesk · 웨이크워드 “해태”"),("HUD","말풍선 · 승인 카드"),("전화","FaceTime 오디오"),("문자","iMessage 승인 코드"),("CLI","터미널 명령"),("화면","Eye · 실시간 동행")],
   brain="브레인", b1=("브레인 세션","Claude Code · 답하고 요청만"), b2=("데몬 규칙","외부 내용 격리 · 의도 검증"), b3=("승인 게이트","판단은 코드가 · AI는 승인 불가"),
   harness="하네스 · 모든 도구 호출 검사 (허용 없이 차단만)", orch=("작업 오케스트레이터","작업마다 별도 프로세스 · 전용 폴더"), subs="서브에이전트 · 수집 · 작성 · 분석",
   run="실행", run_items=[("브라우저","허락한 사이트만"),("메일·일정","Gmail · 캘린더"),("Mac·크롬","파일 · 앱 · 탭"),("앱 조작","손쉬운 사용"),("웹 검색","조사 작업")],
@@ -14,7 +14,7 @@ T = {
   card="보안 원칙", rules=["판단은 코드가, AI는 제안만","메일·웹·화면을 읽은 뒤엔 권한이 줄어든다","보내기·쓰기는 한 번 묻고, 결제는 문자 승인","만드는 쪽과 검증하는 쪽을 나눈다"],
   legend=[("io","입출력"),("core","코어·실행"),("sec","보안·승인"),("store","저장소"),("zin","내부 보안"),("zout","외부 보안")], font="Pretendard"),
  "en": dict(
-  io="Input / Output", io_items=[("Voice","Holodesk · wake word"),("HUD","bubble · approval cards"),("Phone","FaceTime audio"),("SMS","iMessage approval code"),("CLI","terminal commands"),("Screen","Eye · live companion")],
+  io="Input / Output", io_items=[("Voice","Holodesk · wake word “Haetae”"),("HUD","bubble · approval cards"),("Phone","FaceTime audio"),("SMS","iMessage approval code"),("CLI","terminal commands"),("Screen","Eye · live companion")],
   brain="Brain", b1=("Brain session","Claude Code · answers, only requests"), b2=("Daemon rules","external-content taint · intent check"), b3=("Approval gate","code decides · AI can't approve"),
   harness="Harness · every tool call checked (deny-only)", orch=("Task orchestrator","one process + folder per task"), subs="Subagents · collect · write · analyze",
   run="Actions", run_items=[("Browser","allowed sites only"),("Mail · Calendar","Gmail · Calendar"),("Mac · Chrome","files · apps · tabs"),("App control","Accessibility"),("Web search","research tasks")],

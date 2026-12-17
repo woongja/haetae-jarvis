@@ -1,4 +1,4 @@
-// 자비스 Holodesk — 상시 음성의 화면. 마이크는 서버(listener.py)가 연다. 이 파일은 상태를 보여 줄 뿐이다.
+// 해태 Holodesk — 상시 음성의 화면. 마이크는 서버(listener.py)가 연다. 이 파일은 상태를 보여 줄 뿐이다.
 // 흐름: GET /api/events (SSE) → 오브/자막/로그/마이크 표시. 제어: POST /api/mute, /api/stop.
 // 토큰은 같은 출처 index.html 의 meta 에서만 읽는다.
 

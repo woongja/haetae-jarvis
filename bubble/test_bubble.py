@@ -351,10 +351,10 @@ class HoloProtocol(unittest.TestCase):
         self.assertEqual((r["state"], r["optimistic"], r["after"]), ("offline", "offline", "offline"))
 
     def test_screen_seen_flash(self):
-        """The eye's Darwin notification shows "자비스가 화면을 봤어요" for 2.5 s, then hides it."""
+        """The eye's Darwin notification shows "해태가 화면을 봤어요" for 2.5 s, then hides it."""
         with tempfile.TemporaryDirectory() as d:
             r = json.loads(probe(["--probe-flash"], {"HAETAE_BUBBLE_HOLO_STATE": os.path.join(d, "missing.json")})[-1])
-        self.assertEqual(r, {"shown": True, "label": "자비스가 화면을 봤어요", "hidden_after": True})
+        self.assertEqual(r, {"shown": True, "label": "해태가 화면을 봤어요", "hidden_after": True})
 
     def test_holodesk_down(self):
         d = tempfile.mkdtemp(prefix="wbh")

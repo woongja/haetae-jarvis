@@ -59,7 +59,7 @@ NOTIFY_NAME = b"com.haetae.eye.captured"   # eye posts it per capture; the daemo
 
 
 def flash(post=None) -> bool:
-    """Darwin notification the bubble turns into "자비스가 화면을 봤어요". eye itself posts it for every capture; a
+    """Darwin notification the bubble turns into "해태가 화면을 봤어요". eye itself posts it for every capture; a
     talking-ring frame (peek, no flash at shot time) gets it here when it is attached to a turn (review #8)."""
     try:
         if post is None:

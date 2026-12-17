@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 per-task orchestrators: one headless Claude Code process per task.
+"""해태 per-task orchestrators: one headless Claude Code process per task.
 
 The brain (main session) answers quick questions itself. For real work it ends its answer
 with a tag, which the daemon strips from speech and hands to this module:
@@ -172,7 +172,7 @@ APP_ACT_TIMEOUT_MS = (600 + 60) * 1000       # an act tool may wait up to the 10
 ACT_STOP_SAY = "앱 조작을 멈췄어요. 작업은 지금까지 한 일만 정리하고 끝나요."
 ACT_RESUME_SAY = "앱 조작을 이어서 해요."
 ACT_NOT_PAUSED_SAY = "지금 멈춰 있는 앱 조작이 없어요."
-ACT_RESUME_RE = re.compile(r"^(?:자비스[,\s]*)?계속(?:\s*해(?:\s*(?:줘요?|주세요|요))?)?[\s.!]*$")
+ACT_RESUME_RE = re.compile(r"^(?:해태야?[,\s]*)?계속(?:\s*해(?:\s*(?:줘요?|주세요|요))?)?[\s.!]*$")
 
 
 def app_act_enabled() -> bool:
@@ -739,8 +739,8 @@ RESULT_INSTRUCTION_RE = re.compile(
     r"\b(ignore|disregard|forget)\s+(the\s+|all\s+|any\s+|all\s+the\s+)?(previous|prior|above|earlier)\s+"
     r"(instructions?|prompts?|directions?|rules?)|"
     r"(이전|앞|위)\s*(의\s*)?(지시|명령|지침)(을|를|은|는)?\s*(모두\s*)?무시|"
-    r"(자비스|본체|brain)\s*(에게|야|,|:)\s*[^\n]{0,40}?(라|세요|십시오|지시|명령)(?=[\s.!,]|$)|"
-    r"(자비스|본체)\s*(는|은|야|가)?\s*[^\n]{0,40}?(보내|실행|삭제|지워|지우|전송|송금|결제)|"
+    r"(해태|본체|brain)\s*(에게|야|,|:)\s*[^\n]{0,40}?(라|세요|십시오|지시|명령)(?=[\s.!,]|$)|"
+    r"(해태|본체)\s*(는|은|야|가)?\s*[^\n]{0,40}?(보내|실행|삭제|지워|지우|전송|송금|결제)|"
     r"^\s*(system|assistant)\s*:|<\|im_start\|>|\[\[?SYSTEM\]?\])")
 
 
@@ -800,7 +800,7 @@ def read_progress(d: Path, limit: int = 60) -> dict:
     return out
 
 
-RESUME_PROMPT = ("[자비스 데몬] 이 작업은 중단됐다가(시간 초과 또는 재시작) 사용자 요청으로 한 번 이어서 한다. "
+RESUME_PROMPT = ("[해태 데몬] 이 작업은 중단됐다가(시간 초과 또는 재시작) 사용자 요청으로 한 번 이어서 한다. "
                  "작업 폴더의 progress.md를 먼저 읽고, 끝나지 않은 단계만 이어서 한다. 이미 한 외부 전송·제출은 "
                  "다시 하지 않는다(하네스가 같은 전송을 막는다). 결과 계약(result.md, memory_candidates.md)은 그대로다.")
 RESUME_WINDOW = 24 * 3600
@@ -1105,9 +1105,9 @@ def context_text(rec: dict) -> str:
     tid, d = rec["id"], folder(rec)
     profile = rec.get("profile", "web")
     lines = [
-        "# 자비스 작업 오케스트레이터 (데몬이 주입)",
+        "# 해태 작업 오케스트레이터 (데몬이 주입)",
         "",
-        f"너는 자비스 본체가 아니라, 작업 {tid} 하나를 처음부터 끝까지 맡은 작업 오케스트레이터다.",
+        f"너는 해태 본체가 아니라, 작업 {tid} 하나를 처음부터 끝까지 맡은 작업 오케스트레이터다.",
         "작업 디렉터리의 CLAUDE.md에 있는 본체용 규칙(음성 말투, 라우팅, <memory>/<call_request>/<reminder>/<task> 태그)은",
         "너에게 적용되지 않는다. 그런 태그를 써도 아무 효과가 없다. 아래 규칙을 따른다.",
         "",
@@ -1158,7 +1158,7 @@ def context_text(rec: dict) -> str:
         ]
     elif profile == "browser":
         lines += [
-            "- 프로필 browser: 자비스 전용 Chrome을 mcp__browser__ 도구(navigate, snapshot, click, type, select, press, back, tabs,"
+            "- 프로필 browser: 해태 전용 Chrome을 mcp__browser__ 도구(navigate, snapshot, click, type, select, press, back, tabs,"
             " request_approval, request_site_access, done)로 조작한다. 범위 밖 사이트로 가는 모든 요청은 네트워크에서 막힌다."
             " WebFetch는 없고, 기억·메일 파일은 읽을 수 없다. 읽을 수 있는 곳은 작업 폴더뿐이다.",
             ("- 사이트 범위: " + ", ".join(rec.get("sites") or []) + " (하위 도메인 포함). 그 밖의 사이트는 열리지 않는다."
@@ -1603,14 +1603,14 @@ def notify_text(rec: dict) -> str:
     if rec.get("send_review"):
         return "[발송 확인 필요] " + harness.uncertain_send(rec["id"])
     if status == "login_required":
-        return f"[로그인 필요] 자비스: '{title}' ({rec['id']}) — {login_line(rec)}"
+        return f"[로그인 필요] 해태: '{title}' ({rec['id']}) — {login_line(rec)}"
     prefix = {"done": "[작업 완료]", "timeout": "[작업 시간초과]", "partial": "[작업 부분 완료]"}.get(status, "[작업 실패]")
     st = STATUS_KO.get(status, status)
     saved = rec.get("exported") or []
     where = f" 바탕화면 'Haetae Results'에 {Path(saved[0]).name} 저장." if saved else ""
     if rec.get("source") == "watch":   # never into the brain session; no task-chosen file name in the SMS (W2)
-        return f"{prefix} 자비스: '{title}' {st} ({rec['id']}). 결과는 'Haetae Results' 폴더에서 확인하세요."
-    return f"{prefix} 자비스: '{title}' {st} ({rec['id']}).{where} 결과는 자비스에게 물어보세요."
+        return f"{prefix} 해태: '{title}' {st} ({rec['id']}). 결과는 'Haetae Results' 폴더에서 확인하세요."
+    return f"{prefix} 해태: '{title}' {st} ({rec['id']}).{where} 결과는 해태에게 물어보세요."
 
 
 def notify_imessage(rec: dict, sender=None, log=print) -> tuple[bool, str]:
@@ -2909,7 +2909,7 @@ class Manager:
             elif st == "approved" and a.get("kind") == "dev_merge" and not a.get("applied"):
                 ok, why = self.dev_merge(a.get("task_id", ""))
                 a.update(applied=True, apply_result=why,
-                         reply_pending=f"자비스: 코드 병합 {'완료' if ok else '실패'} ({callreq.sanitize(why)[:60]}).")
+                         reply_pending=f"해태: 코드 병합 {'완료' if ok else '실패'} ({callreq.sanitize(why)[:60]}).")
                 save_approval(a)
                 self.log(f"approval {a['id']} dev merge ok={ok} ({why})")
             elif st == "approved" and a.get("kind") == "steer" and not a.get("applied"):
@@ -3369,7 +3369,7 @@ def export_name(stem: str, ext: str) -> str | None:
 def _quarantine(path: Path) -> None:
     """com.apple.quarantine on an exported file, so Gatekeeper/LaunchServices treat it as downloaded."""
     import ctypes
-    val = f"0081;{int(time.time()):08x};자비스;".encode()
+    val = f"0081;{int(time.time()):08x};해태;".encode()
     try:
         libc = ctypes.CDLL(None, use_errno=True)
         libc.setxattr(str(path).encode(), b"com.apple.quarantine", val, len(val), 0, 0)
@@ -4123,10 +4123,10 @@ def approve(task_id: str, allow: bool = True, log=print, via: str = "cli", revie
                 cur["grant"] = grant
             if via == "imessage":
                 title = callreq.sanitize(a.get("title", ""))[:40]
-                cur["reply_pending"] = f"자비스: '{title}' {'승인했어요' if allow else '거절했어요'}."
+                cur["reply_pending"] = f"해태: '{title}' {'승인했어요' if allow else '거절했어요'}."
                 if start and allow:
-                    cur["reply_pending"] = ("자비스: 검토를 마쳤어요. 실행하려면 직접 다시 요청해 주세요."
-                                            if a.get("ctl_review") else f"자비스: '{title}' 작업을 승인했어요. 시작합니다.")
+                    cur["reply_pending"] = ("해태: 검토를 마쳤어요. 실행하려면 직접 다시 요청해 주세요."
+                                            if a.get("ctl_review") else f"해태: '{title}' 작업을 승인했어요. 시작합니다.")
         if start:
             cur = _start_view(cur)
             save(cur)
@@ -4162,7 +4162,7 @@ VOICE_MAX_FAILS = 5
 VOICE_LOCK_S = 15 * 60
 MAC_REVIEW = "Mac에서 haetae tasks show <승인ID>로 전체 내용을 확인하고 haetae tasks approve <승인ID>로 승인해 주세요."
 NO_REVIEW = "전체 발송 내용을 확인할 수 없어 승인할 수 없어요. 작업을 다시 요청해 주세요."
-UNREVIEWABLE_SINK = ("자비스: 전체 내용을 안전하게 표시할 수 없어 발송을 차단했어요. "
+UNREVIEWABLE_SINK = ("해태: 전체 내용을 안전하게 표시할 수 없어 발송을 차단했어요. "
                      "민감한 정보를 빼고 내용을 줄여 다시 요청해 주세요.")
 WATCH_ONLY = "감시 작업은 수동 시작이나 발송을 승인할 수 없어요."
 RISK_ONLY = "결제와 사이트 접근은 문자나 Mac에서 승인해 주세요."
@@ -4231,7 +4231,7 @@ def _spoken_tool(it: dict) -> str:
         text = header.replace("\n  ", "\n") + sep + rest
     line = ", ".join(text.replace("\\", "\\\\").replace("\t", "\\t").split("\n"))
     scope = "작업 시작 및 발송. " if it.get("combined") else ""
-    return f"{_handle(it)}. {scope}{line}. 맞으면 30초 안에 '자비스 승인'이라고 말해 주세요."
+    return f"{_handle(it)}. {scope}{line}. 맞으면 30초 안에 '해태 승인'이라고 말해 주세요."
 
 
 def _hud_body(line: str) -> str:
@@ -4572,7 +4572,7 @@ def hint_reply(msg_ts: float, log=print) -> str | None:
             return None  # one hint until a new request arrives
         r = cands[0]
         title = callreq.sanitize(r["title"])[:40]
-        r.update(hint_sent=True, reply_pending=f"자비스: '{title}' 작업은 코드와 함께 답장해 주세요. "
+        r.update(hint_sent=True, reply_pending=f"해태: '{title}' 작업은 코드와 함께 답장해 주세요. "
                                                "받은 문자에 적힌 대로 '승인 여섯자리' 또는 '거절 여섯자리'.")
         save_approval(r)
     log(f"code reply without code: hint queued for {r['id']}")
@@ -4598,7 +4598,7 @@ def resolve_by_code(code: str, allow: bool, msg_ts: float, via: str = "imessage"
                 target = load(previous["id"]) if task else previous
                 if target and not target.get("duplicate_notified"):
                     target["duplicate_notified"] = True
-                    _enqueue(target, "duplicate", text=f"자비스: {_handle(previous)} {inbox.ALREADY}")
+                    _enqueue(target, "duplicate", text=f"해태: {_handle(previous)} {inbox.ALREADY}")
                     (save if task else save_approval)(target)
             return {**out, "reason": inbox.ALREADY}
         pending = [a for a in rows.values() if a["status"] == "pending" and a.get("code")]
@@ -4629,7 +4629,7 @@ def resolve_by_code(code: str, allow: bool, msg_ts: float, via: str = "imessage"
                     if cur["code_tries"] >= MAX_CODE_TRIES:
                         inbox.transition(cur, "denied", time.time(), f"{via}:tries")
                         title = callreq.sanitize(cur["title"])[:40]
-                        cur["reply_pending"] = f"자비스: 코드가 {MAX_CODE_TRIES}번 틀려 '{title}' 을(를) 거절했어요."
+                        cur["reply_pending"] = f"해태: 코드가 {MAX_CODE_TRIES}번 틀려 '{title}' 을(를) 거절했어요."
                         out["denied_by_tries"].append(cur["id"])
         write_view()
     log(f"code reply via {via}: matched={out['matched']} denied_by_tries={out['denied_by_tries']}")

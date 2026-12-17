@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build HaetaeEye (on-demand screen capture): eye/main.swift -> ~/.openjarvis/eye/HaetaeEye.app (ad-hoc signed).
-# CommandLineTools swiftc only. The only 자비스 binary allowed to link ScreenCaptureKit.
+# CommandLineTools swiftc only. The only 해태 binary allowed to link ScreenCaptureKit.
 # Usage: haetae-eye-build [--check]
 # TCC note: an ad-hoc signature changes with every different binary, and macOS ties the Screen
 # Recording grant to it. So an installed app is replaced only when the new binary differs, and then

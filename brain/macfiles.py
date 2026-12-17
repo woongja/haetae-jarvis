@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 Mac files & system actions: fixed, daemon-executed, risk-tiered. Stdlib only.
+"""해태 Mac files & system actions: fixed, daemon-executed, risk-tiered. Stdlib only.
 
 The brain has no shell. It may end an answer with up to 3 tags; the daemon strips them and calls handle():
 
@@ -188,13 +188,13 @@ def resolve(raw: str, must_exist: bool = True, mutate: bool = True) -> tuple[Pat
         raise Refused("허용된 폴더(다운로드·데스크탑·문서·Haetae Results·기억 저장소) 밖이에요")
     key, base = hit
     if key != "vault" and _within(p, ROOT.resolve()):
-        raise Refused("자비스 코드 폴더는 건드리지 않아요")
+        raise Refused("해태 코드 폴더는 건드리지 않아요")
     if key == "vault" and mutate:
-        raise Refused("기억 저장소는 자비스가 직접 관리해서 옮기거나 지우지 않아요")
+        raise Refused("기억 저장소는 해태가 직접 관리해서 옮기거나 지우지 않아요")
     if pathguard.same(p, base, follow_symlinks=False) and mutate:
         raise Refused("최상위 폴더 자체는 바꾸지 않아요")
     if key != "vault" and _within(p, VAULT.resolve()):
-        raise Refused("기억 저장소는 자비스가 직접 관리해서 옮기거나 지우지 않아요")
+        raise Refused("기억 저장소는 해태가 직접 관리해서 옮기거나 지우지 않아요")
     cur = base
     parts = pathguard.rel_parts(p, base, follow_symlinks=False) or ()
     for idx, part in enumerate(parts):  # lstat every component: a symlink anywhere is an escape

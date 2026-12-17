@@ -138,7 +138,7 @@ def cmd_install() -> int:
     if bootstrap() != 0:
         return 1
     g = granted()
-    print("자비스 눈 설치 완료 (eye.sock 대기 중)." + ("" if g == "granted" else " 화면 기록 권한은 아직 없어요: haetae eye grant"))
+    print("해태 눈 설치 완료 (eye.sock 대기 중)." + ("" if g == "granted" else " 화면 기록 권한은 아직 없어요: haetae eye grant"))
     return 0
 
 
@@ -147,7 +147,7 @@ def cmd_uninstall() -> int:
         _lc("bootout", f"{domain()}/{LABEL}")
     if PLIST.exists():
         PLIST.unlink()
-    print("자비스 눈 자동 시작을 껐어요")
+    print("해태 눈 자동 시작을 껐어요")
     return 0
 
 
@@ -162,16 +162,16 @@ def cmd_start() -> int:
             return 1
     elif bootstrap() != 0:
         return 1
-    print("자비스 눈 시작")
+    print("해태 눈 시작")
     return 0
 
 
 def cmd_stop() -> int:
     if loaded():
         _lc("bootout", f"{domain()}/{LABEL}")
-        print("자비스 눈 종료 (다음 로그인 때 다시 떠요)")
+        print("해태 눈 종료 (다음 로그인 때 다시 떠요)")
     else:
-        print("실행 중인 자비스 눈이 없어요")
+        print("실행 중인 해태 눈이 없어요")
     return 0
 
 

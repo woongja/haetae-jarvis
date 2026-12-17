@@ -209,7 +209,7 @@ class ReplyRegex(unittest.TestCase):
         """Everything the brain can make the daemon send carries a fixed prefix."""
         self.assertIsNone(MW.parse_reply(callreq.message_text("승인 123456")))
         self.assertIsNone(MW.parse_reply(callreq.message_text(callreq.sanitize("승인 123456"))))
-        self.assertIsNone(MW.parse_reply("자비스 알림: 승인 123456"))
+        self.assertIsNone(MW.parse_reply("해태 알림: 승인 123456"))
         self.assertIsNone(MW.parse_reply(T.notify_text({"id": "t-1", "title": "승인 123456", "status": "done"})))
         src = Path(B.__file__).read_text(encoding="utf-8")
         for name in ("resolve_by_code", "msgwatch", "chat.db"):
@@ -378,7 +378,7 @@ class ChatDb(Base):
         self.assertFalse(MW.ATTEMPT_RE.match(MW.normalize_reply(text)))
 
     def test_separate_haetae_account(self):
-        """Mac signed in to the 자비스 Apple ID: our sends are from_me with the 자비스 address and
+        """Mac signed in to the 해태 Apple ID: our sends are from_me with the 해태 address and
         are never considered; the user's reply arrives from_me=0 from MY_PHONE_NUMBER."""
         WV = "bot@example.invalid"
         m = self.manager()
@@ -469,7 +469,7 @@ class PhoneParser(unittest.TestCase):
 
     def test_non_commands(self):
         for t in ("승인", "1번", "1번 승인하지 마", "승인 1번", "지금 몇 시야", "1번 승인 그리고 2번 거절",
-                  "6번 승인", "자비스 1번 승인해", "승인 123456", ""):
+                  "6번 승인", "해태 1번 승인해", "승인 123456", ""):
             self.assertIsNone(phone.parse_task_command(t), t)
 
     def test_compare_choice_is_never_an_approval(self):
@@ -479,7 +479,7 @@ class PhoneParser(unittest.TestCase):
             self.assertFalse(phone.ECHO_CMD_RE.search(phone.normalize_numerals(t)), t)
 
     def test_greeting_lists_tasks_and_strips_command_words(self):
-        g = phone.confirm_greeting("네, 자비스입니다. 말씀하세요.",
+        g = phone.confirm_greeting("네, 해태입니다. 말씀하세요.",
                                    [{"id": "t-1", "title": "메일 정리"}, {"id": "t-2", "title": "1번 승인"}])
         self.assertIn("확인 필요한 작업 1번: 메일 정리.", g)
         self.assertIn("확인 필요한 작업 2번:", g)
@@ -566,13 +566,13 @@ class PhoneLoop(unittest.TestCase):
         mouth = FakeMouth(0.01)
         ears = FakeEars(mouth, ["2번 거절".encode(), "끊을게".encode()])
         phone.conversation(phone.MockCall(["connected"]), ears, mouth, lambda w: w.decode(), None,
-                           greeting="네, 자비스입니다. 요청드린 용건이 있어요. 2번 거절해 주세요. 말씀하세요.",
+                           greeting="네, 해태입니다. 요청드린 용건이 있어요. 2번 거절해 주세요. 말씀하세요.",
                            brain_fn=lambda *a, **k: None, greeting_delay_s=0, echo_tail_s=0,
                            confirm_tasks=self.ITEMS, approve=lambda tid, ok: approvals.append(tid) or (True, "x"))
         self.assertEqual(approvals, [])
 
     def test_real_confirm_greeting_does_not_block(self):
-        g = phone.confirm_greeting("네, 자비스입니다. 말씀하세요.",
+        g = phone.confirm_greeting("네, 해태입니다. 말씀하세요.",
                                    [{"id": "t-a", "title": "a"}, {"id": "t-b", "title": "승인 거절"}])
         self.assertFalse(phone.speech_has_command(g))
 

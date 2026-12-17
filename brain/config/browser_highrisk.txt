@@ -1,4 +1,4 @@
-# 자비스 browser tasks: HIGH-RISK domains (one per line, subdomains included).
+# 해태 browser tasks: HIGH-RISK domains (one per line, subdomains included).
 # Every other site is allowed for browsing and form filling. Entering a domain on this list needs
 # the user's approval first ("[확인 필요] 고위험 사이트 접속: <domain>"), and redirects into it are
 # checked too. The user may edit this file; the brain and tasks cannot (brain/config is write-denied).

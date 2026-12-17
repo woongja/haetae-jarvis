@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 self-recovery, tiers 1-2 (stdlib only). No AI, no code edits: a fixed whitelist of actions.
+"""해태 self-recovery, tiers 1-2 (stdlib only). No AI, no code edits: a fixed whitelist of actions.
 
 Tier 1 (fix): `haetae doctor --fix`, the hourly watchdog, and the ctl op sys.fix run fix().
   component   detection                                   action (whitelist)
@@ -674,7 +674,7 @@ class Healer:
             log_name = COMPONENT_LOGS.get(comp, "")
             lines = tail_lines(STATE_DIR / log_name) if log_name else []
             body = "\n".join([
-                f"# 자비스 장애 기록: {NAME_KO.get(comp, comp)}", "",
+                f"# 해태 장애 기록: {NAME_KO.get(comp, comp)}", "",
                 f"- 시각: {stamp:%Y-%m-%d %H:%M:%S} KST", f"- 구성요소: {comp}",
                 f"- 오류 종류: {redact(error_class)}", f"- 판단: {why_ko}", "",
                 "## 시도한 조치", *(tried or ["- 없음 (표시만)"]), "",
@@ -689,7 +689,7 @@ class Healer:
         incident(comp, "report", why_ko, file=str(path) if path else None, error=error_class[:120])
         prune_reports()  # report mtimes are wall-clock
         if now - c.get("notified_at", 0) >= NOTIFY_EVERY_S:
-            text = f"자비스 자가복구: {NAME_KO.get(comp, comp)} 문제. {why_ko}. \"뭐 고장났었어?\"라고 물어보시면 알려드려요."
+            text = f"해태 자가복구: {NAME_KO.get(comp, comp)} 문제. {why_ko}. \"뭐 고장났었어?\"라고 물어보시면 알려드려요."
             ok = False
             try:
                 ok = env.notify(text)

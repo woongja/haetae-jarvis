@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# haetae: Haetae-JARVIS command line. Runs OpenJarvis (openjarvis/) with secrets from ../.env loaded.
+# haetae: Haetae command line. Runs OpenJarvis (openjarvis/) with secrets from ../.env loaded.
 # Usage:
 #   haetae setup [--dry-run]     (first install: checks, uv sync, ~/.openjarvis, .env from .env.example, brain launchd agent; idempotent)
 #   haetae holo start|stop|status|mute|unmute   (Holodesk voice + HUD server, launchd com.haetae.holodesk)
@@ -8,7 +8,7 @@
 #   haetae flag list | on|off <name>   (feature switch files in ~/.openjarvis/brain: browser, live, live-t2)
 #   haetae stop                  (모두 정지 via Holodesk)
 #   haetae ask "..." | haetae chat [--voice] | haetae doctor --jarvis   (OpenJarvis, local qwen3:8b)
-#   haetae doctor [--json]        (자비스 전체 점검, Korean summary, exit 1 if anything is red; brain/ops.py)
+#   haetae doctor [--json]        (해태 전체 점검, Korean summary, exit 1 if anything is red; brain/ops.py)
 #   haetae approvals [repair]     (list pending items or expire all when repairing a corrupt inbox)
 #   haetae stats                  (24h/7d latency and reported cost)
 #   haetae ops logrotate|archive [--apply]|backup|watchdog [--reset]|install|uninstall|status
@@ -29,7 +29,7 @@
 #   haetae phone doctor|test-ax|test-audio|watch [--dry-run]|call [--brief]|install|uninstall|status
 #                                   (FaceTime Audio calls with the iPhone, brain/phone.py)
 #   haetae bubble install|uninstall|start|stop|status|build
-#                                   (floating 자비스 orb top-left + text chat; launchd com.haetae.bubble; bubble/bubblectl.py)
+#                                   (floating 해태 orb top-left + text chat; launchd com.haetae.bubble; bubble/bubblectl.py)
 #   haetae eye install|uninstall|start|stop|status|grant|build|sync
 #                                   (on-demand screen capture over ~/.openjarvis/eye/eye.sock; launchd com.haetae.eye)
 #   haetae talk [--text "..."] [--tts-to DIR] [--no-tts]
@@ -44,7 +44,7 @@ setup() {
   run() { if [[ $dry -eq 1 ]]; then echo "  [dry-run] $*"; else "$@"; fi; }
   ok() { echo "  ok    $*"; }
   bad() { echo "  !!    $*"; warn=1; }
-  echo "Haetae-JARVIS setup ($ROOT)"
+  echo "Haetae setup ($ROOT)"
   [[ "$(uname -s)" == "Darwin" ]] && ok "macOS $(sw_vers -productVersion 2>/dev/null)" || { bad "macOS only"; return 1; }
   [[ "$(uname -m)" == "arm64" ]] && ok "Apple Silicon" || bad "not Apple Silicon (untested)"
   command -v python3 >/dev/null && ok "python3 $(python3 -c 'import sys; print(sys.version.split()[0])')" || { bad "python3 missing"; return 1; }
@@ -112,7 +112,7 @@ case "${1:-}" in
   approvals) exec python3 "$ROOT/brain/tasks.py" "$@" ;;
   stats) exec python3 "$ROOT/brain/measurements.py" ;;
   doctor)
-    # haetae doctor [--json] -> 자비스 점검 (brain/ops.py). OpenJarvis's own doctor: haetae doctor --jarvis
+    # haetae doctor [--json] -> 해태 점검 (brain/ops.py). OpenJarvis's own doctor: haetae doctor --jarvis
     if [[ "${2:-}" != "--jarvis" ]]; then
       shift
       exec python3 "$ROOT/brain/ops.py" doctor "$@"
@@ -152,7 +152,7 @@ case "${1:-}" in
     exec python3 "$ROOT/brain/reminders.py" "$@"
     ;;
   browser)
-    # haetae browser login [domain] | doctor  (자비스 전용 Chrome 프로필; domain = 검증된 eTLD+1, 고위험 제외; brain/browser_gate.py)
+    # haetae browser login [domain] | doctor  (해태 전용 Chrome 프로필; domain = 검증된 eTLD+1, 고위험 제외; brain/browser_gate.py)
     shift
     exec python3 "$ROOT/brain/browser_gate.py" "$@"
     ;;

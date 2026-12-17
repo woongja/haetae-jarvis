@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 browser gate: the security boundary between a browser task and the real browser.
+"""해태 browser gate: the security boundary between a browser task and the real browser.
 
 A browser-profile task (tasks.py, profile="browser") gets exactly one MCP server: this stdio proxy.
 It spawns a PINNED @playwright/mcp (installed in ~/.openjarvis/brain/browser-mcp, version PINNED,
@@ -1113,12 +1113,12 @@ def login(domain: str = "") -> int:
         print("사이트 주소가 올바르지 않거나 고위험 사이트입니다 (예: coupang.com).")
         return 2
     if chrome_using_profile():
-        print("자비스 Chrome 프로필이 이미 열려 있습니다(작업 중이거나 로그인 창). 닫은 뒤 다시 하세요.")
+        print("해태 Chrome 프로필이 이미 열려 있습니다(작업 중이거나 로그인 창). 닫은 뒤 다시 하세요.")
         return 1
     PROFILE_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
     subprocess.Popen(login_argv(login_domain(domain) if domain else ""))
-    print("자비스 전용 Chrome 창이 열립니다. 네이버, 쿠팡, 코레일/SRT, 캐치테이블 등에 직접 로그인한 뒤 창을 닫으세요.\n"
-          "비밀번호는 자비스에게 말하지 마세요. 이 프로필은 작업용으로만 쓰입니다.")
+    print("해태 전용 Chrome 창이 열립니다. 네이버, 쿠팡, 코레일/SRT, 캐치테이블 등에 직접 로그인한 뒤 창을 닫으세요.\n"
+          "비밀번호는 해태에게 말하지 마세요. 이 프로필은 작업용으로만 쓰입니다.")
     return 0
 
 

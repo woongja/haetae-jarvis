@@ -35,7 +35,7 @@ class Parse(unittest.TestCase):
 
     def test_message_format(self):
         self.assertEqual(callreq.message_text("회의 10분 전"),
-                         "자비스: 회의 10분 전 — 통화 가능하실 때 전화 주세요.")
+                         "해태: 회의 10분 전 — 통화 가능하실 때 전화 주세요.")
 
 
 class Recipient(unittest.TestCase):
@@ -155,9 +155,9 @@ class Queue(unittest.TestCase):
                        sender=self.sender, background=False)
         callreq.handle('<call_request reason="3시예요"/>', "user", log=lambda m: None,
                        sender=self.sender, background=False)
-        self.assertEqual(self.sent, ["자비스: [메일·일정 기반] 중요 메일이 왔어요 — 통화 가능하실 때 전화 주세요.",
-                                     "자비스: [작업·웹 기반] 조사 끝났어요 — 통화 가능하실 때 전화 주세요.",
-                                     "자비스: 3시예요 — 통화 가능하실 때 전화 주세요."])
+        self.assertEqual(self.sent, ["해태: [메일·일정 기반] 중요 메일이 왔어요 — 통화 가능하실 때 전화 주세요.",
+                                     "해태: [작업·웹 기반] 조사 끝났어요 — 통화 가능하실 때 전화 주세요.",
+                                     "해태: 3시예요 — 통화 가능하실 때 전화 주세요."])
         self.assertEqual(len(callreq.pending()), 3)
         self.assertTrue(all(i["sent"] for i in callreq.pending()))
         self.assertIn('"pending": 3', callreq.HUD.read_text())
@@ -180,8 +180,8 @@ class Queue(unittest.TestCase):
         callreq.enqueue("회의 10분 전", "user", now=1)
         callreq.enqueue("메일 정리 끝", "work", now=2)
         p = callreq.pending()
-        g = callreq.greeting_for(p, "네, 자비스입니다")
-        self.assertEqual(g, "네, 자비스입니다. 요청드린 용건이 있어요. 회의 10분 전. 그리고 메일 정리 끝. 말씀하세요.")
+        g = callreq.greeting_for(p, "네, 해태입니다")
+        self.assertEqual(g, "네, 해태입니다. 요청드린 용건이 있어요. 회의 10분 전. 그리고 메일 정리 끝. 말씀하세요.")
         callreq.mark_delivered([i["id"] for i in p])
         self.assertEqual(callreq.pending(), [])
         self.assertIn('"pending": 0', callreq.HUD.read_text())

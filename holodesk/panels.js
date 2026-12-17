@@ -1,4 +1,4 @@
-// 자비스 Holodesk — 패널 레지스트리와 기본 패널(시계, 날씨, 오늘 일정).
+// 해태 Holodesk — 패널 레지스트리와 기본 패널(시계, 날씨, 오늘 일정).
 //
 // 확장 지점: 새 패널은 registerPanel({ id, title, x, y, mount(body), unmount() })
 // 으로 추가한다. Stage 2(스캔 → Tripo 홀로그램)와 Stage 3(조합 카드)도
@@ -337,7 +337,7 @@ function todayPanel() {
           setSummary('today', `${count}건`);
           const list = events.slice(0, 4).map((e) =>
             `<li><time>${escapeHtml(e.time ?? '')}</time>${escapeHtml(e.title ?? '')}</li>`).join('');
-          // 자비스 통화 요청 대기 수 (brain/callreq.py가 갱신). 없거나 못 읽으면 표시하지 않는다.
+          // 해태 통화 요청 대기 수 (brain/callreq.py가 갱신). 없거나 못 읽으면 표시하지 않는다.
           let reqLine = '';
           try {
             const req = await fetchJson('data/requests.json', { cache: 'no-store' });

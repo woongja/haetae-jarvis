@@ -1,4 +1,4 @@
-// 자비스 phone: Accessibility helper (JXA, run by /usr/bin/osascript -l JavaScript).
+// 해태 phone: Accessibility helper (JXA, run by /usr/bin/osascript -l JavaScript).
 // Read-only commands: probe, snap, menu, watch. Acting commands: press, menuclick, activate.
 // Every command prints one JSON line on stdout (watch prints one line per change).
 // Called only from brain/phone.py. No secrets pass through argv.

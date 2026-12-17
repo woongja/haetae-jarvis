@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""launchd agents for 자비스 housekeeping (stdlib only). Kept apart from schedule.py on purpose:
+"""launchd agents for 해태 housekeeping (stdlib only). Kept apart from schedule.py on purpose:
 schedule.py install/uninstall iterate their own dict, so `haetae brief install` never touches these.
 
   ops_schedule.py install | uninstall | status

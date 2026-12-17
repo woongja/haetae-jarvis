@@ -1,8 +1,16 @@
-**한국어** · [English](README.en.md)
+<p align="center">
+  <img src="docs/banner-ko.png" alt="해태 (Haetae)" width="100%">
+</p>
 
-# 해태 자비스 (Haetae-JARVIS)
+<p align="center">
+  Language: <b>한국어</b> | <a href="README.en.md">English</a>
+</p>
 
-**보고, 듣고, 대신 움직이는 개인 비서 하네스**
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/platform-macOS-lightgrey.svg" alt="Platform: macOS">
+  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/built%20on-Claude%20Code-d97757.svg" alt="Built on Claude Code"></a>
+</p>
 
 > 한국어 기반으로 개발했습니다. 영어 설정(`HAETAE_LANG=en`)도 있지만 일부만 번역돼 있습니다.
 
@@ -13,7 +21,7 @@
 
 | 기능 | 설명 |
 |---|---|
-| 음성 대화 | 웨이크워드로 부르고, 말하는 중에 끊고 다시 말할 수 있다 |
+| 음성 대화 | 웨이크워드("해태")로 부르고, 말하는 중에 끊고 다시 말할 수 있다 |
 | 조사 작업 | 별도 작업으로 웹을 조사하고 결과를 파일로 남긴다 |
 | 메일·일정 | 메일 분류·요약과 일정 확인, 보내기·쓰기는 승인 후 실행 |
 | 아침 브리핑 | 아침 첫 잠금 해제 때 오늘 일정과 메일을 음성으로 알려 준다 |
@@ -24,8 +32,8 @@
 | 기억 | 대화에서 나온 사실을 Obsidian 그래프로 남기고, 승인 후 확정한다 |
 | 긴급 정지 | ⌃⌥⌘를 1초 누르면 모든 작업이 즉시 멈춘다 |
 
-### 예시 (자비스)
-- "자비스, 오늘 일정 뭐야?"
+### 예시 (해태)
+- "해태야, 오늘 일정 뭐야?"
 - "AI 에이전트 하네스 조사해줘"
 - "안 읽은 메일 정리해줘"
 - "코레일에서 부산 가는 표 찾아줘"
@@ -37,7 +45,7 @@
 
 비서가 메일을 읽고, 웹을 돌아다니고, 내 맥을 움직인다면 가장 걱정되는 건
 "이상한 메일 한 통에 속아서 엉뚱한 짓을 하면 어쩌지?"입니다.
-해태 자비스는 이렇게 막습니다.
+해태는 이렇게 막습니다.
 
 ### 🛡 내부 보안 — 비서가 스스로 선을 넘지 못하게
 - **AI는 버튼을 누를 수 없어요.** AI는 "이거 할까요?"라고 제안만 하고, 실제로 할지 말지는 정해진 규칙(코드)이 결정합니다. AI가 스스로 승인하는 길은 없습니다.
@@ -107,4 +115,4 @@ bin/haetae doctor         # 상태 점검
 - 실험 단계라 기능마다 켜고 끄는 스위치가 있고, 위험한 기능은 기본으로 꺼져 있습니다.
 
 ## 라이선스
-Apache-2.0. [OpenJarvis](https://github.com/open-jarvis/OpenJarvis)(Apache-2.0)를 기반으로 합니다. 자세한 내용은 LICENSE와 NOTICE를 보세요.
+[Apache-2.0](LICENSE)

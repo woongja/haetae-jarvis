@@ -357,7 +357,7 @@ class BackupTests(Tmp):
         self.assertFalse((self.ws / ".gitignore").exists())  # rules live in <git dir>/info/exclude
         self.assertEqual(ops.check_backup(self.ws, git_dir=self.gd)[0], ops.GREEN)
         author = self.g("log", "-1", "--format=%an <%ae>|%cn <%ce>").stdout.strip()
-        self.assertEqual(author, "자비스 backup <noreply@localhost>|자비스 backup <noreply@localhost>")
+        self.assertEqual(author, "해태 backup <noreply@localhost>|해태 backup <noreply@localhost>")
         self.assertEqual(self.g("config", "user.email").stdout.strip(), "noreply@localhost")
 
     def test_no_change_no_commit_then_change_commits(self):

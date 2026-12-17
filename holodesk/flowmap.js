@@ -1,6 +1,6 @@
-// 작업 흐름 지도(화면): 가운데 빛나는 W 오브(자비스), 둘레의 유리 노드 8개(정거장), 안쪽을 도는 작업 노드.
+// 작업 흐름 지도(화면): 가운데 빛나는 해 오브(해태), 둘레의 유리 노드 8개(정거장), 안쪽을 도는 작업 노드.
 // 도구를 한 번 쓸 때마다 빛 알갱이가 곡선을 따라 노드에서 정거장으로 가고, 막히면 붉은 섬광, 승인 대기면 호박색 고리, 끝나면 옅어진다.
-// 움직임이 없고 자비스가 한가하면 루프가 멈춘다(CPU 0). 60 fps 상한. 움직임 줄이기를 켜면 곡선 이동 없이 도착 효과만 보인다.
+// 움직임이 없고 해태가 한가하면 루프가 멈춘다(CPU 0). 60 fps 상한. 움직임 줄이기를 켜면 곡선 이동 없이 도착 효과만 보인다.
 // 색은 아래 PAL 한 곳에서 바꾼다. 글자는 fillText 로만 그린다(이벤트의 글자는 모두 서버가 정한 이름이다).
 
 import { FlowState, STATIONS, layout, TRAVEL_S } from './flowmap-core.js';
@@ -232,7 +232,7 @@ function draw(t) {
     text(w.label, p.x, p.y + 38, PAL.dim, 14);
   }
 
-  const pulse = busy() && !reduced.matches ? 1 + 0.04 * Math.sin(t * 3) : 1;      // 자비스 W 오브
+  const pulse = busy() && !reduced.matches ? 1 + 0.04 * Math.sin(t * 3) : 1;      // 해태 오브
   glow(c.x, c.y, 120 * pulse, busy() ? 'rgba(130,110,255,0.42)' : 'rgba(110,100,255,0.22)', 'rgba(60,140,255,0)');
   const og = ctx.createRadialGradient(c.x - 16, c.y - 20, 4, c.x, c.y, 62 * pulse);
   og.addColorStop(0, '#c9bdff'); og.addColorStop(0.45, PAL.brain[0]); og.addColorStop(1, PAL.brain[1]);
@@ -240,7 +240,7 @@ function draw(t) {
   ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(c.x, c.y, 58 * pulse, 0, 7); ctx.stroke();
   ctx.font = '700 54px -apple-system, "SF Pro Display", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(190,170,255,0.9)'; ctx.shadowBlur = 14;
-  ctx.fillText('W', c.x, c.y + 3);
+  ctx.fillText('해', c.x, c.y + 3);
   ctx.shadowBlur = 0; ctx.textBaseline = 'alphabetic';
 
   ctx.globalCompositeOperation = 'lighter';                                       // 빛 알갱이 + 꼬리

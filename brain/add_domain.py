@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add a new 자비스 domain tag (folder template + index line + Home link).
+"""Add a new 해태 domain tag (folder template + index line + Home link).
 
 Domains are plain tags since 2026-12-05: there are no domain lead agents. A task started with
 <task domain="<name>"> reads this domain's guide and memory, and its memory candidates go to

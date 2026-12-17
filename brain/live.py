@@ -258,7 +258,7 @@ _SEEN = r"(?:보던|본|봤던|보고\s*있던|보여\s*준|보여\s*줬던)"
 VISUAL_RE = re.compile(
     r"(?:" + _REF + _VIS + _END + r")"
     r"|(?:" + _REF_STRONG + _VIS_WEAK + _END + r")"
-    # "이거 보여?" / "이게 보이지?" (asks whether 자비스 sees it); "보여줘/보여 드려" (show me) is not a reference
+    # "이거 보여?" / "이게 보이지?" (asks whether 해태 sees it); "보여줘/보여 드려" (show me) is not a reference
     r"|(?:(?:^|[^가-힣])(?:이거|이게|이건|요거|요게|여기)\s*(?:보여|보이(?:지|니|냐|나|세요|시나요|시죠|죠|는지|나요))(?!\s*(?:주|줘|드|달)))")
 # ring: a time word plus 그 or a seeing verb ("방금 그 표", "아까 보던 그래프"); weak nouns only after a seeing verb
 # ("아까 보던 내용"), never bare ("아까 그 내용 다시 말해줘", "방금 사진 보냈어" are not references; review #6)
@@ -427,7 +427,7 @@ class FrameRing:
 # -- voice pause / resume (daemon fastpath, never the model) ---------------------------------------------
 
 _P = r"(?:요|줘|줘요|주세요|해|해줘|해\s*줘|해주세요|해요|라|해라|주라|줄래|줄래요)?[\s.!?~…]*$"
-_HEAD = r"^(?:자비스[,\s]*)?(?:이제\s*|잠깐\s*|당분간\s*|잠시\s*)?"
+_HEAD = r"^(?:해태야?[,\s]*)?(?:이제\s*|잠깐\s*|당분간\s*|잠시\s*)?"
 _SCREEN = r"(?:화면|스크린|창)"
 _SUBJ = r"(?:\s*(?:은|는|을|좀|인식|인식은|인식을|보기|보기는|보는\s*거|보는\s*건|읽기))*"
 PAUSE_RE = re.compile(

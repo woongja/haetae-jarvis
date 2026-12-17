@@ -1,4 +1,4 @@
-"""자비스 Holodesk 상시 음성: 마이크 -> VAD -> whisper -> 호출어 판정 -> brain -> TTS -> 스피커.
+"""해태 Holodesk 상시 음성: 마이크 -> VAD -> whisper -> 호출어 판정 -> brain -> TTS -> 스피커.
 
 서버(server.py)가 노트북 마이크를 직접 연다(탭 포커스와 무관). phone.py 의 적응형 VAD 와 투기적 STT
 방식을 복사해 썼다(phone.py 는 수정하지 않는다). 개인정보 규칙:
@@ -1320,7 +1320,7 @@ class Assistant:
         elif self.paused:
             self.bus.set_state("paused-call", "FaceTime 통화 중 — 마이크를 껐어요", mic=False, muted=False)
         else:
-            hint = detail or ("후속 질문 대기 — 호출어 없이 말하세요" if self.gate.is_open(self.clock()) else "“자비스”라고 불러 주세요")
+            hint = detail or ("후속 질문 대기 — 호출어 없이 말하세요" if self.gate.is_open(self.clock()) else "“해태”라고 불러 주세요")
             self.bus.set_state("idle", hint, mic=self._mic(), muted=False)
 
     def on_activity(self, kind: str, detail: str) -> None:
@@ -1522,7 +1522,7 @@ class Assistant:
             self.idle()
             return "ignored"
         if not self.gate.last_wake:                           # 호출어 없이 후속 창에서 들어온 말은 승인으로 쓰지 않는다
-            self.bus.publish({"type": "notice", "text": "승인은 \"자비스, 1번 승인\"처럼 호출어와 함께 말해 주세요"})
+            self.bus.publish({"type": "notice", "text": "승인은 \"해태, 1번 승인\"처럼 호출어와 함께 말해 주세요"})
             self.gate.close()
             self.idle()
             return "ignored"

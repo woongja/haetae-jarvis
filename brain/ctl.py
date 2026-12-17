@@ -1,4 +1,4 @@
-"""자비스 self-control by voice: the brain ends an answer with <ctl op="..." .../> and the daemon runs it.
+"""해태 self-control by voice: the brain ends an answer with <ctl op="..." .../> and the daemon runs it.
 
     <ctl op="task.cancel" id="t-…"/>   <ctl op="task.cancel" last="1"/>   <ctl op="task.cancel" all="1"/>
     <ctl op="task.retry"/>  <ctl op="task.status"/>  <ctl op="task.show" last="1"/>
@@ -204,7 +204,7 @@ class Ctl:
         if self._login_opened or now - _LOGIN_OPENED.get(r["id"], 0) < LOGIN_COOLDOWN_S:
             return False, "로그인 창은 방금 열었어요. 열린 창에서 로그인해 주세요."
         if G.chrome_using_profile():
-            return False, "자비스 전용 Chrome이 이미 쓰이고 있어요. 작업이나 창이 끝난 뒤 다시 말씀해 주세요."
+            return False, "해태 전용 Chrome이 이미 쓰이고 있어요. 작업이나 창이 끝난 뒤 다시 말씀해 주세요."
         G.PROFILE_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
         self._login_opened = True
         _LOGIN_OPENED[r["id"]] = now   # pgrep misses a Chrome that is still starting: one open per turn + cooldown
@@ -241,7 +241,7 @@ class Ctl:
         if not names:
             return True, "단축어를 찾지 못했어요."
         ok = [n for n in names if shortcuts.find(n, allow)]
-        line = f"단축어 {len(names)}개가 있어요. 자비스가 실행할 수 있는 건 {', '.join(_clean(n, 20) for n in ok[:5]) or '아직 없어요'}."
+        line = f"단축어 {len(names)}개가 있어요. 해태가 실행할 수 있는 건 {', '.join(_clean(n, 20) for n in ok[:5]) or '아직 없어요'}."
         return True, line
 
     def op_shortcut_run(self, a, _):

@@ -189,7 +189,7 @@ class Firing(Base):
         self.assertEqual(self.sent, [])
         fired = self.tick(NOW + dt.timedelta(minutes=10))
         self.assertEqual(len(fired), 1)
-        self.assertEqual(self.sent, ["자비스 알림: 회의"])
+        self.assertEqual(self.sent, ["해태 알림: 회의"])
         self.assertEqual(self.tick(NOW + dt.timedelta(minutes=11)), [])  # never twice
         self.assertEqual(len(self.sent), 1)
         self.assertEqual(R.all_items()[0]["status"], "fired")
@@ -203,7 +203,7 @@ class Firing(Base):
     def test_missed_while_asleep_late_note_under_12h(self):
         R.add(at(hours=1), "아침 약", now=NOW)
         self.tick(NOW + dt.timedelta(hours=1, minutes=30))  # woke 30 min late
-        self.assertEqual(self.sent, ["자비스 알림 (늦은 알림): 아침 약"])
+        self.assertEqual(self.sent, ["해태 알림 (늦은 알림): 아침 약"])
         self.assertTrue(R.all_items()[0]["late"])
         self.assertEqual([i["reason"] for i in callreq.pending()], ["늦은 알림: 아침 약"])
 
@@ -217,7 +217,7 @@ class Firing(Base):
     def test_on_time_within_tick_slack_is_not_late(self):
         R.add(at(minutes=5), "정각", now=NOW)
         self.tick(NOW + dt.timedelta(minutes=5, seconds=45))
-        self.assertEqual(self.sent, ["자비스 알림: 정각"])
+        self.assertEqual(self.sent, ["해태 알림: 정각"])
 
     def test_survives_restart_reload_from_file(self):
         R.add(at(hours=1), "재시작 후에도", now=NOW)
@@ -257,7 +257,7 @@ class Firing(Base):
         self.tick(NOW + dt.timedelta(minutes=1))
         self.assertEqual(self.sent, [])
         self.assertEqual(callreq.pending(), [])
-        self.assertIn("자비스 알림: 드라이런", R.DRYRUN_LOG.read_text())
+        self.assertIn("해태 알림: 드라이런", R.DRYRUN_LOG.read_text())
         self.assertTrue(R.all_items()[0]["dry_run"])
 
     def test_next_wait_bounded(self):

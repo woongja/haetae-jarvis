@@ -597,7 +597,7 @@ class HarnessWiring(Env):
         rc, o = self.run_hook("post", e)
         txt = json.dumps(o, ensure_ascii=False)
         self.assertIn("외부 데이터", txt)
-        self.assertIn("<<<자비스 외부데이터 abc123>>>", txt)
+        self.assertIn("<<<해태 외부데이터 abc123>>>", txt)
 
 
 class TasksWiring(Base):

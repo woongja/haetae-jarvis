@@ -55,7 +55,7 @@ class BrainPrompt(unittest.TestCase):
             finally:
                 B.BRAIN_SETTINGS = saved
             self.assertEqual(st["claudeMdExcludes"], [str(B.WORKSPACE / "CLAUDE.md")])
-            self.assertTrue(B.startup_context().startswith("# Haetae-JARVIS"))
+            self.assertTrue(B.startup_context().startswith("# Haetae"))
 
     def test_ko_keeps_workspace_prompt(self):
         import brain as B
@@ -67,7 +67,7 @@ class BrainPrompt(unittest.TestCase):
             finally:
                 B.BRAIN_SETTINGS = saved
             self.assertNotIn("claudeMdExcludes", st)
-            self.assertTrue(B.startup_context().startswith("# 자비스 세션 컨텍스트"))
+            self.assertTrue(B.startup_context().startswith("# 해태 세션 컨텍스트"))
 
 
 if __name__ == "__main__":

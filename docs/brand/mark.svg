@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+ <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur stdDeviation="2.5" result="a"/><feGaussianBlur stdDeviation="7" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+  <g stroke="#c4b5fd" stroke-width="5">
+   <path d="M70 116 Q66 96 72 88 Q86 92 92 104"/>
+   <path d="M186 116 Q190 96 184 88 Q170 92 164 104"/>
+   <path d="M112 108 a6 6 0 1 1 -2 -10 a11 11 0 0 1 12 12"/>
+   <path d="M144 108 a6 6 0 1 0 2 -10 a11 11 0 0 0 -12 12"/>
+   <path d="M66 162 a6 6 0 1 1 -2 -10 a11 11 0 0 1 12 12"/>
+   <path d="M190 162 a6 6 0 1 0 2 -10 a11 11 0 0 0 -12 12"/>
+  </g>
+  <g stroke="#67e8f9" stroke-width="6">
+   <path d="M104 92 A13.9 13.9 0 0 1 128 86 A13.9 13.9 0 0 1 152 92 A18.2 18.2 0 0 1 176 70 A20.8 20.8 0 0 1 206 92 A18.0 18.0 0 0 1 204 124 A15.6 15.6 0 0 1 214 150 A17.7 17.7 0 0 1 204 180 A19.3 19.3 0 0 1 176 200 A14.7 14.7 0 0 1 150 204 A13.1 13.1 0 0 1 128 212 A13.1 13.1 0 0 1 106 204 A14.7 14.7 0 0 1 80 200 A19.3 19.3 0 0 1 52 180 A17.7 17.7 0 0 1 42 150 A15.6 15.6 0 0 1 52 124 A18.0 18.0 0 0 1 50 92 A20.8 20.8 0 0 1 80 70 A18.2 18.2 0 0 1 104 92 Z"/>
+   <path d="M118 90 L126 58 Q128 52 130 58 L138 90 Q128 96 118 90 Z"/>
+   <path d="M92 152 A12.1 12.1 0 0 1 110 140 A10.1 10.1 0 0 1 128 138 A10.1 10.1 0 0 1 146 140 A12.1 12.1 0 0 1 164 152 A13.5 13.5 0 0 1 166 176 A14.3 14.3 0 0 1 146 192 A20.2 20.2 0 0 1 110 192 A14.3 14.3 0 0 1 90 176 A13.5 13.5 0 0 1 92 152 Z"/>
+   <path d="M92 134 Q94 118 110 120"/><path d="M164 134 Q162 118 146 120"/>
+   <path d="M114 164 Q128 172 142 164"/>
+  </g>
+  <g fill="#67e8f9" stroke="none"><circle cx="106" cy="132" r="5"/><circle cx="150" cy="132" r="5"/>
+   <circle cx="118" cy="152" r="3.5"/><circle cx="138" cy="152" r="3.5"/></g>
+ </g>
+</svg>

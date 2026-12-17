@@ -394,7 +394,7 @@ final class HudController {
         onChip?("")
     }
 
-    /// Edge glow while 자비스 works before it speaks: on at turn_start / state thinking, off when
+    /// Edge glow while 해태 works before it speaks: on at turn_start / state thinking, off when
     /// speech starts (assistant subtitle, state speaking) or the turn ends. Not tied to mute
     /// (mute only closes the mic) and not to background task events.
     func working(_ ev: [String: Any]) {
@@ -424,7 +424,7 @@ final class HudController {
             if pixel.visible { pixel.end() }
             return
         }
-        if model.subtitle.isEmpty { return }               // 자비스's lines only (a user line alone shows nothing)
+        if model.subtitle.isEmpty { return }               // 해태's lines only (a user line alone shows nothing)
         pixel.update(text: model.subtitle, appended: model.appended, user: pixel.style == .float ? model.user : "")
     }
 

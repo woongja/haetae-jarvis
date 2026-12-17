@@ -1,4 +1,4 @@
-# 자비스 browser controller (brain/browser_ctl.py): Playwright Python, no browser download (channel="chrome").
+# 해태 browser controller (brain/browser_ctl.py): Playwright Python, no browser download (channel="chrome").
 # Installed with: pip install --require-hashes --only-binary :all: -r this file  into ~/.openjarvis/browser-ctl/venv
 playwright==1.65.2 --hash=sha256:2e03da7fd7cd6ea92d22524be147e5803649ab0ae9b362b9a78efa869c2f57c7
 greenlet==3.5.6 --hash=sha256:a5876d0a60355af98d535c47f6cd6eb0f8a432396dab26845d380b92f8412422

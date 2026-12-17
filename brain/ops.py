@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 ops: log rotation, monthly task archive, local vault backup, doctor, watchdog. Stdlib only.
+"""해태 ops: log rotation, monthly task archive, local vault backup, doctor, watchdog. Stdlib only.
 
     ops.py logrotate [--dry-run]       rotate big logs (5 MB, keep 5 .gz, 0600; rotated live logs become 0600)
     ops.py archive [--apply]           move finished task folders of past months to tasks/_archive/YYYY-MM/
@@ -76,11 +76,11 @@ SELF_ROTATED = {"brain.log": False, "events.jsonl": False, "gfetch.jsonl": False
 FINAL = ("done", "failed", "timeout", "cancelled", "interrupted", "denied", "expired", "login_required", "partial")
 TASK_ID = re.compile(r"t-\d{8}-\d{6}(-\d+)?")
 
-BACKUP_AUTHOR = ("자비스 backup", "noreply@localhost")
+BACKUP_AUTHOR = ("해태 backup", "noreply@localhost")
 BACKUP_LOCK_WAIT_S = 20 * 60
 BACKUP_MAX_FILE = 20 * 1024 * 1024
 GITIGNORE = """\
-# 자비스 vault backup (local git, no remote). Written by brain/ops.py into <git dir>/info/exclude.
+# 해태 vault backup (local git, no remote). Written by brain/ops.py into <git dir>/info/exclude.
 inbox/
 .claude/logs/
 .claude/settings*.json
@@ -152,7 +152,7 @@ auth*.json
 # local code repo for tier-3 rollback: the haetae tree minus upstream, vault, venvs, runtime data, secrets
 CODE_GIT_DIR = STATE_DIR.parent / "haetae-code.git"
 CODE_IGNORE = """\
-# 자비스 code backup (local git, no remote). Written by brain/ops.py into <git dir>/info/exclude.
+# 해태 code backup (local git, no remote). Written by brain/ops.py into <git dir>/info/exclude.
 /openjarvis/
 /brain/workspace/
 /holodesk/data/
@@ -178,8 +178,8 @@ CODE_IGNORE = """\
 SECRET_CONTENT = re.compile(r"\bsk_[A-Za-z0-9]{32,}|\bya29\.[A-Za-z0-9._-]{20,}|\"refresh_token\"\s*:\s*\"1//"
                             r"|-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bxox[abps]-[A-Za-z0-9-]{10,}"
                             r"|\bgh[pousr]_[A-Za-z0-9]{30,}")
-PRE_PUSH_HOOK = ("#!/bin/sh\n# 자비스 local backup repo (vault or code): local only, never pushed.\n"
-                 "echo '자비스 backup repo: push is disabled (local only)' >&2\nexit 1\n")
+PRE_PUSH_HOOK = ("#!/bin/sh\n# 해태 local backup repo (vault or code): local only, never pushed.\n"
+                 "echo '해태 backup repo: push is disabled (local only)' >&2\nexit 1\n")
 
 # watchdog: the ONLY labels it may (re)bootstrap. Periodic jobs without KeepAlive, no audio, no
 # TCC-protected resources beyond what their python3 already reads. Never brain/phone/whisper/
@@ -1104,11 +1104,11 @@ def check_usage(path: Path | None = None, now: dt.datetime | None = None) -> tup
     t7, hot7 = window(seven, "7일")
     st = _usage_staleness(u, now)
     stale = bool(st["stale"])  # 30분 (UI 의 회색 기준과 동일)
-    # 5시간 창이 이미 초기화됐으면 오래된 값은 아무것도 숨기지 않는다 (그동안 자비스 사용이 없었을 뿐,
+    # 5시간 창이 이미 초기화됐으면 오래된 값은 아무것도 숨기지 않는다 (그동안 해태 사용이 없었을 뿐,
     # 다음 brain 턴/작업이 새로 기록). 그때는 "오래됨" 을 정보로만 붙이고 경고하지 않는다.
     idle = stale and bool((st.get("five_hour") or {}).get("expired"))
     text = f"Claude 사용량 {t5}, {t7}, 갱신 {_age(updated.timestamp(), now.timestamp())}" + (
-        " (오래됨: 그동안 자비스 사용 없음)" if idle else " (오래됨)" if stale else "")
+        " (오래됨: 그동안 해태 사용 없음)" if idle else " (오래됨)" if stale else "")
     return (YELLOW if (stale and not idle) or hot5 or hot7 else GREEN), text
 
 
@@ -1304,7 +1304,7 @@ def doctor(as_json: bool = False, checks: list | None = None) -> int:
     if as_json:
         print(json.dumps([{"check": n, "level": l, "message": m} for n, l, m in rows], ensure_ascii=False, indent=1))
     else:
-        print(f"자비스 점검 {now_kst():%Y-%m-%d %H:%M} KST")
+        print(f"해태 점검 {now_kst():%Y-%m-%d %H:%M} KST")
         for _, lvl, msg in rows:
             print(f"{MARK[lvl]} {msg}")
         if reds:

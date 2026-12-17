@@ -1,5 +1,5 @@
-// HaetaeEye: on-demand screen capture for 자비스 ("부를 때만 보기").
-// The only 자비스 binary that holds Screen Recording. It never prompts on its own: capture refuses
+// HaetaeEye: on-demand screen capture for 해태 ("부를 때만 보기").
+// The only 해태 binary that holds Screen Recording. It never prompts on its own: capture refuses
 // with no_permission until the user grants it once (`haetae eye grant`).
 // Interface: ~/.openjarvis/eye/eye.sock (0600), one JSON line in, one JSON line out.
 // Ops: front (app name only), capture (one shot + bubble flash), peek (L1b T2 talking ring: same checks,
@@ -385,7 +385,7 @@ final class Eye {
             return res
         case "peek":
             // L1b T2 talking ring: same checks and the same private JPEG as capture, own (shorter) rate,
-            // no "자비스가 화면을 봤어요" flash per frame (the bubble live pill shows "보는 중" instead).
+            // no "해태가 화면을 봤어요" flash per frame (the bubble live pill shows "보는 중" instead).
             let (res, app) = shot(peek: true)
             eyeLog("peek", app: app, result: (res["ok"] as? Bool == true) ? "ok" : (res["reason"] as? String ?? "?"))
             return res
@@ -443,7 +443,7 @@ final class Eye {
         }
         guard let data = jpeg(img), data.count <= MAX_BYTES, let path = writePrivate(data) else { return (refuse("capture_failed"), f.name) }
         if !peek {
-            // Darwin notification (same as notify_post): the bubble flashes "자비스가 화면을 봤어요"
+            // Darwin notification (same as notify_post): the bubble flashes "해태가 화면을 봤어요"
             CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
                                                  CFNotificationName(NOTIFY_NAME as CFString), nil, nil, true)
         }

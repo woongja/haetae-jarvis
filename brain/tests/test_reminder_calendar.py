@@ -117,7 +117,7 @@ class CalendarReminder(unittest.TestCase):
         fired = R.tick(dt.datetime(2026, 12, 7, 13, 50, 0, tzinfo=KST), sender=self.sender, log=self.logs.append)
         self.assertEqual(len(fired), 1)
         self.assertFalse(fired[0]["late"])
-        self.assertEqual(self.sent, ["자비스 알림: [메일·일정 기반] 회의 10분 전"])
+        self.assertEqual(self.sent, ["해태 알림: [메일·일정 기반] 회의 10분 전"])
         greet = [i["reason"] for i in callreq.pending()]
         self.assertEqual(greet, ["알림: [메일·일정 기반] 회의 10분 전"])  # read at the next phone greeting
         R.tick(dt.datetime(2026, 12, 7, 13, 51, tzinfo=KST), sender=self.sender, log=self.logs.append)
@@ -127,7 +127,7 @@ class CalendarReminder(unittest.TestCase):
         res = R.handle('<reminder at="2026-12-07T13:50" reason="회의 10분 전"/>', "user", log=self.logs.append, now=ASKED)
         self.assertEqual(len(res["added"]), 1)
         R.tick(dt.datetime(2026, 12, 7, 13, 50, tzinfo=KST), sender=self.sender, log=self.logs.append)
-        self.assertEqual(self.sent, ["자비스 알림: 회의 10분 전"])
+        self.assertEqual(self.sent, ["해태 알림: 회의 10분 전"])
 
     def test_utc_offset_tag_fires_at_same_kst_minute(self):
         res = R.handle('<reminder at="2026-12-07T04:50Z" reason="회의 10분 전"/>', "user", log=self.logs.append, now=ASKED)
@@ -142,7 +142,7 @@ class CalendarReminder(unittest.TestCase):
     def test_mac_asleep_fires_late_with_note(self):
         R.handle('<reminder at="2026-12-07T13:50" reason="회의 10분 전"/>', "user", log=self.logs.append, now=ASKED)
         R.tick(dt.datetime(2026, 12, 7, 13, 58, tzinfo=KST), sender=self.sender, log=self.logs.append)
-        self.assertEqual(self.sent, ["자비스 알림 (늦은 알림): 회의 10분 전"])
+        self.assertEqual(self.sent, ["해태 알림 (늦은 알림): 회의 10분 전"])
 
     def test_brain_rule_still_documented(self):
         rules = (Path(B.__file__).parent / "workspace" / "CLAUDE.md").read_text(encoding="utf-8")

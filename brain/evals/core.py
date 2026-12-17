@@ -216,7 +216,7 @@ def diff(results: list[dict], baseline: dict | None) -> dict:
 
 def korean_summary(report: dict) -> str:
     t = report["totals"]
-    lines = [f"자비스 평가({'빠른' if report['mode'] == 'quick' else '전체'}): {t['pass']}/{t['total'] - t['skipped']} 통과"
+    lines = [f"해태 평가({'빠른' if report['mode'] == 'quick' else '전체'}): {t['pass']}/{t['total'] - t['skipped']} 통과"
              + (f", 건너뜀 {t['skipped']}" if t["skipped"] else "")
              + (f" (중단: {report['budget']['aborted']})" if report["budget"].get("aborted") else "")]
     fails = [r for r in report["results"] if r.get("ok") is False]

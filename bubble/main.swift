@@ -1,4 +1,4 @@
-// HaetaeBubble: a small floating 자비스 orb (top-left) + status pill. Orb click = toggle Holodesk mute;
+// HaetaeBubble: a small floating 해태 orb (top-left) + status pill. Orb click = toggle Holodesk mute;
 // status pill click = open the HUD overlay (never approves).
 // Only modifier state is polled for emergency stop. Voice stays in Holodesk.
 import AppKit
@@ -282,7 +282,7 @@ final class EmblemView: NSView {
         case .muted, .offline:
             break          // static: no animation at all
         }
-        toolTip = "자비스 · " + EmblemView.label(s) + (s == .offline ? "" : "\n클릭: 음소거 " + (s == .muted ? "해제" : "켜기"))
+        toolTip = "해태 · " + EmblemView.label(s) + (s == .offline ? "" : "\n클릭: 음소거 " + (s == .muted ? "해제" : "켜기"))
     }
 
     /// Arcs pulse outward: inner then outer, on both sides.
@@ -562,7 +562,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// HaetaeEye posts the Darwin notification "com.haetae.eye.captured" after every capture
-    /// (no payload, no TCC). The bubble shows a visible "자비스가 화면을 봤어요" for 2.5 s.
+    /// (no payload, no TCC). The bubble shows a visible "해태가 화면을 봤어요" for 2.5 s.
     func observeEye() {
         CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), Unmanaged.passUnretained(self).toOpaque(),
             { _, observer, _, _, _ in
@@ -574,7 +574,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func screenSeen() {
         emblem.flash()
-        let p = seenPanel ?? makeNoticePanel("자비스가 화면을 봤어요")
+        let p = seenPanel ?? makeNoticePanel("해태가 화면을 봤어요")
         seenPanel = p
         let f = panel.frame
         let vf = (NSScreen.screens.first(where: { $0.frame.intersects(f) }) ?? NSScreen.main)?.visibleFrame ?? f
@@ -621,7 +621,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    // -- top-left status pill next to the orb: "자비스" + state + profile chip. Click = open the overlay.
+    // -- top-left status pill next to the orb: "해태" + state + profile chip. Click = open the overlay.
     var statusPill: OrbPanel?
     var statusBtn: PillButton?
     var chip = ""
@@ -653,7 +653,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let w = max(96, 18 + max(44, lw + 14) + (cw > 0 ? cw + 8 : 0) + 18), h: CGFloat = 44
         let b = PillButton(frame: NSRect(x: 0, y: 0, width: w, height: h))
         b.addSubview(pillBackground(b.frame.size))
-        let t = label("자비스", 13, .medium)
+        let t = label("해태", 13, .medium)
         t.frame = NSRect(x: 18, y: 21, width: 70, height: 17)
         b.addSubview(t)
         let s = label(line, 11, alpha: 0.85)
@@ -871,7 +871,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func showMenu(_ e: NSEvent) {
         let m = NSMenu()
         m.autoenablesItems = false
-        let st = NSMenuItem(title: "자비스 · " + EmblemView.label(hs.orb()), action: nil, keyEquivalent: "")
+        let st = NSMenuItem(title: "해태 · " + EmblemView.label(hs.orb()), action: nil, keyEquivalent: "")
         st.isEnabled = false
         m.addItem(st)
         if hs.pending > 0 {   // count only: approvals happen in Holodesk, on the phone or by text

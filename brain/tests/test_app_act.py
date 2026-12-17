@@ -1330,7 +1330,7 @@ class BrainFastpaths(test_tasks.Daemon):
             A2.clear_act_files(self.rec["id"], T.STORE)
             A2.write_act_status(self.rec["id"], "Notes: 입력", T.STORE)
             A2.write_marker(A2.act_marker(self.rec["id"], "pause", T.STORE), "user_active")
-            hit, evs = self.imm("자비스 계속해 줘")
+            hit, evs = self.imm("해태 계속해 줘")
             self.assertTrue(hit)
             self.assertEqual([e for e in evs if e["type"] == "done"][0]["fast"], "act_resume")
             self.assertFalse(A2.act_marker(self.rec["id"], "pause", T.STORE).exists())
@@ -1356,7 +1356,7 @@ class BrainFastpaths(test_tasks.Daemon):
                 return json.loads(c.recv(65536))
         tid = self.rec["id"]
         A.write_act_status(tid, "Notes: 클릭", T.STORE)
-        assistant = listener.Assistant(listener.Bus(), lambda _: "자비스 그만", mock.Mock(), mock.Mock(),
+        assistant = listener.Assistant(listener.Bus(), lambda _: "해태 그만", mock.Mock(), mock.Mock(),
                                        listener.NullSink, chime=False, interrupt=interrupt)
         missing = T.STORE/"absent"
         with mock.patch.object(brain, "CANCEL_FLAG", missing), mock.patch.object(listener, "CANCEL_FLAG", missing):
@@ -1366,7 +1366,7 @@ class BrainFastpaths(test_tasks.Daemon):
         self.assertTrue(ctl.call("app_open", {"app": "Notes"})["stopped"])
         self.assertFalse(assistant.ask.called)
         # tasks.py:173 also applies when the wake-word parser strips a trailing question mark.
-        assistant.transcribe = lambda _: "자비스 계속?"
+        assistant.transcribe = lambda _: "해태 계속?"
         with mock.patch.object(assistant, "run_turn") as run:
             assistant.handle_segment(b"fake")
             self.assertFalse(T.ACT_RESUME_RE.fullmatch(run.call_args.args[0]))

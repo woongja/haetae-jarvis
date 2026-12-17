@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 brain daemon: one persistent Claude Code session behind a unix socket.
+"""해태 brain daemon: one persistent Claude Code session behind a unix socket.
 
 Runs with stdlib only. Owns a single `claude -p --input-format stream-json`
 process (official CLI, user's subscription login; this file never touches
@@ -47,7 +47,7 @@ import tasks  # noqa: E402  (per-task orchestrators: <task title=...>...</task> 
 import projects  # noqa: E402
 import macactions  # noqa: E402  (<mac> -> fixed open / Chrome actions)
 import macfiles  # noqa: E402  (<macfile>/<macsys> Mac files & system ops, plan + one-turn confirm)
-import ctl  # noqa: E402  (<ctl op="..."/> voice control of 자비스 itself; <task_cancel .../> alias)
+import ctl  # noqa: E402  (<ctl op="..."/> voice control of 해태 itself; <task_cancel .../> alias)
 import eye  # noqa: E402  (HaetaeEye: front app + on-demand screen capture)
 import live  # noqa: E402  (live companion L1: ambient front app/title log, deictic notes, pause toggle)
 import handoff  # noqa: E402
@@ -115,7 +115,7 @@ CFG = {
     "queue_max": 8,
 }
 
-USER_TEMPLATE = """# USER.md — 사용자 프로필 (자비스가 참고)
+USER_TEMPLATE = """# USER.md — 사용자 프로필 (해태가 참고)
 
 - 이름/호칭: (예: 예시님)
 - 언어: 한국어, 존댓말
@@ -123,9 +123,9 @@ USER_TEMPLATE = """# USER.md — 사용자 프로필 (자비스가 참고)
 - 선호: 짧은 음성 답변
 """
 
-SOUL_TEMPLATE = """# SOUL.md — 자비스의 성격
+SOUL_TEMPLATE = """# SOUL.md — 해태의 성격
 
-- 이름은 자비스. 차분하고 정확한 개인 비서.
+- 이름은 해태. 차분하고 정확한 개인 비서.
 - 한국어 존댓말, 말하듯 짧게.
 - 모르면 모른다고 말하고, 바뀌는 정보는 확인한 뒤 말한다.
 """
@@ -613,7 +613,7 @@ def startup_context() -> str:
     parts = []
     if prompt_lang() == "en":
         parts.append((WORKSPACE / "CLAUDE.en.md").read_text(encoding="utf-8").strip() + "\n")
-    parts += ["# 자비스 세션 컨텍스트 (데몬이 주입)",
+    parts += ["# 해태 세션 컨텍스트 (데몬이 주입)",
               f"세션 시작: {now_kst():%Y-%m-%d %H:%M} KST"]
     rdir = haetae_env.results_dir()
     if rdir != Path.home() / "Desktop" / "Haetae Results":

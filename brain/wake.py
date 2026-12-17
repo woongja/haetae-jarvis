@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 unlock watcher: speak the morning briefing the first time the Mac is unlocked each morning.
+"""해태 unlock watcher: speak the morning briefing the first time the Mac is unlocked each morning.
 
 stdlib only (ctypes -> CoreFoundation / CoreGraphics). Started by launchd as com.haetae.briefwake
 through run_job.py (TCC: launchd's /bin/bash cannot read ~/Desktop, the Homebrew python3 can):

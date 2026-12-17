@@ -1,8 +1,8 @@
-// 자비스 Holodesk — Operations 화면: 지금 자비스가 무엇을 하는지(상태, 작업, 작업마다의 에이전트)를 오브 양옆에 보여 준다.
+// 해태 Holodesk — Operations 화면: 지금 해태가 무엇을 하는지(상태, 작업, 작업마다의 에이전트)를 오브 양옆에 보여 준다.
 //
 // 구성
-//   - 작업 카드(lane): 제목 · 요약 · 상태 칩 · 경과 + 에이전트 그래프(자비스 노드 → 일꾼 노드들). 글자는 모두 DOM(textContent 로만).
-//   - 간선/펄스는 화면 전체 캔버스 한 장(#opscv)에 그린다: 일하는 동안 점선이 흐르고, 일꾼이 한 단계 끝낼 때마다 자비스 쪽으로 펄스가 돌아온다.
+//   - 작업 카드(lane): 제목 · 요약 · 상태 칩 · 경과 + 에이전트 그래프(해태 노드 → 일꾼 노드들). 글자는 모두 DOM(textContent 로만).
+//   - 간선/펄스는 화면 전체 캔버스 한 장(#opscv)에 그린다: 일하는 동안 점선이 흐르고, 일꾼이 한 단계 끝낼 때마다 해태 쪽으로 펄스가 돌아온다.
 //   - 카드는 오브 양옆에 최대 3개씩(6개). 6개를 넘으면 앞의 4개만 카드로, 나머지는 "외 N건" 간단 목록.
 //   - 승인이 필요한 작업은 맨 위에 주황 글로우로 고정. 끝난 작업은 카드를 잠깐 반짝인 뒤 "완료 n" 칩(마우스를 올리면 저장 경로 목록)으로 접힌다.
 //   - 대기 중 스트립(오브 위): 뇌 상태 · 진행/대기/승인 개수 · 완료 칩.
@@ -16,7 +16,7 @@ const CHIP = {
   running: ['진행 중', 'run'], queued: ['대기', 'run'], needs_confirm: ['확인 필요', 'warn'], awaiting_approval: ['승인 대기', 'warn'], done: ['완료', 'ok'], partial: ['일부 완료', 'warn'],
   failed: ['실패', 'bad'], timeout: ['시간 초과', 'bad'], denied: ['거절', 'bad'], expired: ['만료', 'bad'], cancelled: ['취소', 'dim'], interrupted: ['중단', 'dim'], login_required: ['로그인 필요', 'warn'],
 };
-const ROLE = { orchestrator: '자비스', collector: '수집', writer: '글쓰기', analyst: '분석', deep: '심층', 'web-fetch': '웹', worker: '작업' };
+const ROLE = { orchestrator: '해태', collector: '수집', writer: '글쓰기', analyst: '분석', deep: '심층', 'web-fetch': '웹', worker: '작업' };
 const PHYSICAL = new Set(['mouse', 'touch', 'pen']);   // 로그인 창 버튼: 마우스/터치/펜 클릭만(손동작/합성/키보드 거절). 방해물일 뿐 사람 증명이 아님(memory.js 와 같은 규칙)
 const BRAIN = { idle: '휴식', listening: '듣는 중', heard: '호출 인식', thinking: '생각 중', speaking: '말하는 중', muted: '음소거', 'paused-call': '통화 중', unavailable: '마이크 없음' };
 // 뇌 상태 아이콘(고정 문자열 SVG): 휴식=달, 듣는 중=마이크, 생각 중=점 셋, 말하는 중=파형
@@ -139,7 +139,7 @@ function buildLane() {
   const sum = el('p', 'lane-sum');
   const graph = el('div', 'graph');
   const orch = el('div', 'node orch');
-  orch.append(el('span', 'orch-glyph', '웅'), el('span', 'orch-lbl', '자비스'));
+  orch.append(el('span', 'orch-glyph', '해'), el('span', 'orch-lbl', '해태'));
   graph.append(orch);
   const confirm = el('p', 'lane-confirm', '문자로 온 코드로 승인');
   const detail = el('div', 'lane-detail');
@@ -228,7 +228,7 @@ function paintLane(L, t, now) {
   L.elapsed.dataset.live = ACTIVE.has(t.status) ? '1' : '0';
   tickElapsed(L.elapsed, now);
   L.orch.dataset.status = t.orch ? (t.orch.status === 'failed' ? 'failed' : t.status === 'running' && t.orch.status === 'running' ? 'running' : t.status) : (t.status === 'running' ? 'running' : t.status);
-  L.orch.title = t.orch ? `${shortModel(t.orch.model) || '자비스'}${t.orch.current ? ` · ${t.orch.current}` : ''}` : '';
+  L.orch.title = t.orch ? `${shortModel(t.orch.model) || '해태'}${t.orch.current ? ` · ${t.orch.current}` : ''}` : '';
 
   // 일꾼 노드: 진행 중인 것을 먼저, 최대 MAX_NODES 개 + "+n"
   const sorted = [...t.agents].sort((a, b) => (a.status === 'running' ? 0 : a.status === 'waiting' ? 1 : 2) - (b.status === 'running' ? 0 : b.status === 'waiting' ? 1 : 2));
@@ -401,13 +401,13 @@ function renderPending() {
   const list = !glob.stale && Array.isArray(glob.pending) ? glob.pending : [];
   pendingBox.hidden = !list.length;
   if (!list.length) { pendingBox.replaceChildren(); return; }
-  const head = el('div', 'pend-head', list.length > 1 ? '음성으로 승인: "자비스, 1번 승인" / "자비스, 2번 거절"' : '음성으로 승인: "자비스, 승인" / "자비스, 거절"');
+  const head = el('div', 'pend-head', list.length > 1 ? '음성으로 승인: "해태, 1번 승인" / "해태, 2번 거절"' : '음성으로 승인: "해태, 승인" / "해태, 거절"');
   const rows = list.map((p) => {
     const row = el('div', 'pend-row');
     const pay = p.kind === 'payment';
     const handle = p.id ? `${p.id} · ` : '';
     row.append(el('span', 'pend-n', `${p.n}번`), el('span', 'pend-title', handle + (p.title || '(제목 없음)')),
-      el('span', 'pend-note', pay ? '문자 코드로 확인' : p.kind === 'tool' ? '읽어 드린 뒤 "자비스, 승인"으로 확인' : ''));
+      el('span', 'pend-note', pay ? '문자 코드로 확인' : p.kind === 'tool' ? '읽어 드린 뒤 "해태, 승인"으로 확인' : ''));
     return row;
   });
   pendingBox.replaceChildren(head, ...rows);
@@ -486,7 +486,7 @@ function drawEdges(t) {
     ctx.save();
     ctx.beginPath(); ctx.rect(colr.left - 8, colr.top, colr.width + 16, colr.height); ctx.clip();
     const p0 = { x: o.right, y: o.top + o.height / 2 };
-    if (orb && L.root.dataset.status === 'running' && !calm) {          // 자비스 오브에서 이 작업으로 이어지는 옅은 에너지 선
+    if (orb && L.root.dataset.status === 'running' && !calm) {          // 해태 오브에서 이 작업으로 이어지는 옅은 에너지 선
       const toLeft = o.left + o.width / 2 < orb.left;
       ctx.strokeStyle = 'rgba(94,231,240,0.10)'; ctx.lineWidth = 1; ctx.setLineDash([2, 6]); ctx.lineDashOffset = -t * 20;
       ctx.beginPath(); ctx.moveTo(toLeft ? o.right : o.left, o.top + o.height / 2); ctx.lineTo(toLeft ? orb.left + 24 : orb.right - 24, orb.top + orb.height / 2); ctx.stroke();
@@ -504,14 +504,14 @@ function drawEdges(t) {
       ctx.bezierCurveTo(mx, start.y, mx, p1.y, p1.x, p1.y);
       ctx.lineWidth = st === 'running' ? 1.6 : 1;
       ctx.strokeStyle = `rgba(${col},${st === 'running' ? 0.7 : st === 'done' ? 0.28 : 0.3})`;
-      if (st === 'running' && !calm) { ctx.setLineDash([5, 5]); ctx.lineDashOffset = -t * 36; }    // 자비스 -> 일꾼 (일을 내려 보냄)
+      if (st === 'running' && !calm) { ctx.setLineDash([5, 5]); ctx.lineDashOffset = -t * 36; }    // 해태 -> 일꾼 (일을 내려 보냄)
       else ctx.setLineDash(st === 'queued' || st === 'waiting' ? [2, 4] : []);
       ctx.stroke();
       ctx.setLineDash([]);
     }
     ctx.restore();
   }
-  // 펄스: 일꾼이 한 단계를 끝내고 자비스에게 돌려보낸다
+  // 펄스: 일꾼이 한 단계를 끝내고 해태에게 돌려보낸다
   if (!calm) {
     for (let i = pulses.length - 1; i >= 0; i--) {
       const p = pulses[i];

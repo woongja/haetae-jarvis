@@ -1,4 +1,4 @@
-"""Non-secret Haetae-JARVIS settings (standard library only).
+"""Non-secret Haetae settings (standard library only).
 
 Each value comes from the process environment first, then from the repo's `.env` (only the one
 requested key is parsed; nothing else from `.env` is loaded or returned).

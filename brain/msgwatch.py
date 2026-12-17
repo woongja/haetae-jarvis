@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 iMessage approval watcher: approve/deny needs_confirm tasks from the user's iMessage reply.
+"""해태 iMessage approval watcher: approve/deny needs_confirm tasks from the user's iMessage reply.
 
 Reads ~/Library/Messages/chat.db READ-ONLY (sqlite URI mode=ro) and looks only at messages in the
 user's own conversation (handle or chat identifier = MY_PHONE_NUMBER or a listed variant). A
@@ -183,8 +183,8 @@ def fetch(conn: sqlite3.Connection, after_rowid: int, variants: set[str]) -> lis
         dest_n = re.sub(r"^(tel|mailto):", "", dest or "")
         dest_n = dest_n.lower() if "@" in dest_n else dest_n
         # is_from_me=1 counts only in a true self-chat (Mac signed in to the user's own Apple ID):
-        # the local address is the user's own. With a separate 자비스 account the daemon's own
-        # sends carry the 자비스 address and are never considered; replies arrive as is_from_me=0.
+        # the local address is the user's own. With a separate 해태 account the daemon's own
+        # sends carry the 해태 address and are never considered; replies arrive as is_from_me=0.
         ok = (in_chat and dest_n in variants) if from_me else (hid_n in variants or in_chat)
         m = by_id.get(rowid)
         if m is None:
@@ -381,7 +381,7 @@ FDA_HELP = """Full Disk Access (one time, by the user):
   3. 목록에 생긴 python3.12 항목을 켠다.
   4. 터미널에서: haetae tasks msgwatch install   (권한을 준 다음에 켠다)
   5. 확인: haetae tasks doctor  (watcher: ok 가 나와야 함)
-  Terminal이나 Homebrew python, 자비스 brain에는 권한을 주지 않는다(이 파일 하나만).
+  Terminal이나 Homebrew python, 해태 brain에는 권한을 주지 않는다(이 파일 하나만).
   권한 없이 켜 두면 이 프로세스는 Desktop 폴더(스크립트, .env)를 여는 순간 macOS 확인 창에서 멈춘다.
   전체 디스크 접근 권한에는 Desktop 접근도 포함된다."""
 

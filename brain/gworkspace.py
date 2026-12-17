@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 Gmail + Calendar WRITE tools (stdio MCP server "google") and the shared call policy.
+"""해태 Gmail + Calendar WRITE tools (stdio MCP server "google") and the shared call policy.
 
 Stdlib only (runs as `python3 -I gworkspace.py serve --task <id>`, also imported lazily by harness.py).
 Used only by tasks with profile=private, and only after `haetae google auth` created a dedicated
@@ -498,7 +498,7 @@ def _check_mail(name: str, inp: dict, ctx: dict, cache: dict, out: dict) -> None
     v.append(f"총 {st['lines']}줄, 링크 {st['links']}개, 숫자 {st['numbers']}개, 이메일 주소 {st['emails']}개.")
     # No voice exception after an external mail read (verifier: a short body can still smuggle secrets to the
     # last sender); `strict` sinks are approved from the full-body text only. voice_ok stays False.
-    v.append("승인하려면 자비스, 승인.")
+    v.append("승인하려면 해태, 승인.")
     out["voice"] = " ".join(v)[:700]
 
 
@@ -1087,7 +1087,7 @@ def run_auth(open_browser: bool = True) -> int:
             self.send_response(200 if ok else 400)
             self.send_header("Content-Type", "text/plain; charset=utf-8")
             self.end_headers()
-            self.wfile.write("자비스 구글 연결이 끝났다. 이 탭을 닫아도 된다.".encode() if ok else b"failed")
+            self.wfile.write("해태 구글 연결이 끝났다. 이 탭을 닫아도 된다.".encode() if ok else b"failed")
 
         def log_message(self, *a):
             pass

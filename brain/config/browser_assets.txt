@@ -1,4 +1,4 @@
-# 자비스 browser: companion asset domains. While the page's main site is the left domain, GET requests
+# 해태 browser: companion asset domains. While the page's main site is the left domain, GET requests
 # that are NOT page navigations (images, CSS, scripts, fonts, XHR) may go to the right-hand domains.
 # Navigations, POSTs and anything else to them stay blocked. The user may edit this file.
 naver.com pstatic.net naver.net

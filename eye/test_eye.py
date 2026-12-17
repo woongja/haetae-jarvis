@@ -24,7 +24,7 @@ BIN = APP / "Contents" / "MacOS" / "HaetaeEye"
 TEMP_APP = bool(os.environ.get("HAETAE_EYE_APP"))
 
 WORLD = {"perm": True, "locked": False, "screensaver": False, "secure": False,
-         "app": "Safari", "bundle": "com.apple.Safari", "title": "자비스 설계 노트 - Notion", "w": 3024, "h": 1964}
+         "app": "Safari", "bundle": "com.apple.Safari", "title": "해태 설계 노트 - Notion", "w": 3024, "h": 1964}
 
 
 def build_env():
@@ -107,7 +107,7 @@ class EyeServer(unittest.TestCase):
         self.assertEqual((r["width"], r["height"]), (1568, 1018))         # 3024x1964 -> long edge 1568
         self.assertEqual(r["bytes"], len(data))
         self.assertLess(len(data), 5 * 1024 * 1024)
-        self.assertEqual((r["app"], r["title"]), ("Safari", "자비스 설계 노트 - Notion"))
+        self.assertEqual((r["app"], r["title"]), ("Safari", "해태 설계 노트 - Notion"))
         log = Path(self.log).read_text()
         self.assertIn("capture app=Safari ok", log)
         self.assertNotIn("Notion", log)                                    # never titles in the log
@@ -162,18 +162,18 @@ class EyeServer(unittest.TestCase):
         return json.loads(Path(self.dir, "excluded.json").read_text())["excluded"]
 
     def test_blocked_and_system_apps_cut_out_of_image(self):
-        wins = [{"app": "Safari", "bundle": "com.apple.Safari", "title": "자비스 설계 노트"},
+        wins = [{"app": "Safari", "bundle": "com.apple.Safari", "title": "해태 설계 노트"},
                 {"app": "1Password", "bundle": "com.1password.1password", "title": "KB국민은행 로그인 정보"},
                 {"app": "Notification Center", "bundle": "com.apple.notificationcenterui", "title": "인증번호 482913"},
                 {"app": "SecurityAgent", "bundle": "com.apple.SecurityAgent", "title": "비밀번호 입력"},
-                {"app": "자비스 버블", "bundle": "com.haetae.bubble", "title": ""}]
+                {"app": "해태 버블", "bundle": "com.haetae.bubble", "title": ""}]
         r = self.capture(windows=wins)
         self.assertTrue(r["ok"], r)                      # titles of excluded apps do not matter
         self.assertEqual(self.excluded(), sorted(["com.1password.1password", "com.apple.notificationcenterui",
                                                   "com.apple.SecurityAgent", "com.haetae.bubble"]))
 
     def test_background_bank_window_refuses(self):
-        wins = [{"app": "Safari", "bundle": "com.apple.Safari", "title": "자비스 설계 노트"},
+        wins = [{"app": "Safari", "bundle": "com.apple.Safari", "title": "해태 설계 노트"},
                 {"app": "Google Chrome", "bundle": "com.google.Chrome", "title": "KB국민은행 - 인터넷뱅킹"}]
         r = self.capture(windows=wins)                   # front app is fine, a window behind it is not
         self.assertEqual((r["ok"], r["reason"], r["app"]), (False, "blocked_site", "Google Chrome"))
@@ -230,7 +230,7 @@ class EyeServer(unittest.TestCase):
         self.assertEqual(p.parent, Path(self.dir) / "tmp")
         self.assertEqual(stat.S_IMODE(p.stat().st_mode), 0o600)
         self.assertEqual(p.read_bytes()[:3], b"\xff\xd8\xff")
-        self.assertEqual((r["app"], r["title"]), ("Safari", "자비스 설계 노트 - Notion"))
+        self.assertEqual((r["app"], r["title"]), ("Safari", "해태 설계 노트 - Notion"))
         self.assertEqual((r["width"], r["height"]), (1568, 1018))
         try:                                                              # no per-frame flash: notifyutil never fires
             w.communicate(timeout=1.0)

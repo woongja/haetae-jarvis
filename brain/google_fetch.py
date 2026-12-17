@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only Google snapshot for 자비스 (calendar, Gmail, Tasks).
+"""Read-only Google snapshot for 해태 (calendar, Gmail, Tasks).
 
 Trusted fetcher, runs OUTSIDE the brain. It is the only code that touches the
 Google OAuth tokens (via OpenJarvis connectors.google_auth.call_with_refresh).

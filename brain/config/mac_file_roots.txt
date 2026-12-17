@@ -1,4 +1,4 @@
-# 자비스 <macfile> roots (one key per line). The brain daemon (Homebrew python3 under launchd) reads
+# 해태 <macfile> roots (one key per line). The brain daemon (Homebrew python3 under launchd) reads
 # and moves files only inside these. desktop excludes the haetae code tree; vault is list/zip only.
 # downloads and documents are macOS-protected folders: python3 has NOT been granted them, so enabling
 # them before the user grants "Files and Folders > Downloads/Documents" would raise a permission prompt.

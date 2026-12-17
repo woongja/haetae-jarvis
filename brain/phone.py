@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 phone: talk to the brain from the user's iPhone over FaceTime Audio.
+"""해태 phone: talk to the brain from the user's iPhone over FaceTime Audio.
 
 Run inside the openjarvis venv with .env loaded (bin/haetae phone ... does both):
   phone.py doctor                 prerequisite checklist (prints no secrets)
@@ -8,7 +8,7 @@ Run inside the openjarvis venv with .env loaded (bin/haetae phone ... does both)
   phone.py test-audio [--tts "문장"]  BlackHole loopback test (tone, optional TTS -> STT); no call
   phone.py watch [--dry-run]      incoming-call watcher (launchd runs this). --dry-run logs the
                                   decision but never presses anything
-  phone.py call                   removed (refuses): 자비스 never places calls; see callreq.py
+  phone.py call                   removed (refuses): 해태 never places calls; see callreq.py
   phone.py request-test           the brain daemon sends ONE test 통화 요청 iMessage (user's OK first)
   phone.py install | uninstall | status  launchd agent com.haetae.phone (KeepAlive)
   phone.py probe                  short self-check (AX trust, AX read, input stream, loopback)
@@ -30,14 +30,14 @@ Design (see brain/PHONE_SETUP.md):
   items are disabled while no call exists and FaceTime.app does not run on a banner-answered
   call, so: allowed banner -> start FaceTime hidden while it rings -> 수락 -> HUD 소리 끔 ->
   pick BlackHole 2ch (mic) + BlackHole 16ch (output) by name -> verify ✓ -> unmute.
-  Unverified routing -> hang up. 자비스 never places calls; it
+  Unverified routing -> hang up. 해태 never places calls; it
   sends 통화 요청 texts instead (callreq.py) and greets with pending requests on the next call.
-  Before 자비스 hangs up it mutes and puts both back to 시스템 설정값 사용 (PHONE_RESTORE_ROUTING=0
+  Before 해태 hangs up it mutes and puts both back to 시스템 설정값 사용 (PHONE_RESTORE_ROUTING=0
   keeps BlackHole); after a remote hang-up the items are disabled, so nothing can be restored.
-  자비스 speaks into BlackHole 2ch and listens on BlackHole 16ch (sounddevice, by exact name),
+  해태 speaks into BlackHole 2ch and listens on BlackHole 16ch (sounddevice, by exact name),
   at each device's native rate with software resampling.
 - Turn taking is half-duplex: the input stream is opened only after the mouth is idle plus a
-  short tail, so 자비스 never transcribes itself. No barge-in.
+  short tail, so 해태 never transcribes itself. No barge-in.
 - Phone turns are ordinary user turns (brain_turn external=False); the brain sandbox is unchanged.
 """
 
@@ -72,8 +72,8 @@ PLIST = Path.home() / "Library" / "LaunchAgents" / f"{LABEL}.plist"
 PY = "/opt/homebrew/bin/python3"
 VENV_PY = ROOT / "openjarvis" / ".venv" / "bin" / "python"
 
-OUT_DEVICE = os.environ.get("PHONE_OUT_DEVICE", "BlackHole 2ch")   # 자비스 voice -> FaceTime mic
-IN_DEVICE = os.environ.get("PHONE_IN_DEVICE", "BlackHole 16ch")    # FaceTime output -> 자비스 ears
+OUT_DEVICE = os.environ.get("PHONE_OUT_DEVICE", "BlackHole 2ch")   # 해태 voice -> FaceTime mic
+IN_DEVICE = os.environ.get("PHONE_IN_DEVICE", "BlackHole 16ch")    # FaceTime output -> 해태 ears
 GREETING_DELAY_S = float(os.environ.get("PHONE_GREETING_DELAY_S", "1.5"))
 IDLE_HANGUP_S = float(os.environ.get("PHONE_IDLE_HANGUP_S", "60"))
 MAX_CALL_S = float(os.environ.get("PHONE_MAX_CALL_S", "1800"))
@@ -84,13 +84,13 @@ VAD_MULT = float(os.environ.get("PHONE_VAD_MULT", "8"))
 SILENCE_S = float(os.environ.get("PHONE_SILENCE_S", os.environ.get("HAETAE_SILENCE_S", "1.0")))
 RING_TIMEOUT_S = float(os.environ.get("PHONE_RING_TIMEOUT_S", "45"))
 # FaceTime remembers its per-app mic/output choice (measured 2026-12-05 after call 2) and this
-# FaceTime account is 자비스-only, so BlackHole stays selected between calls by default.
+# FaceTime account is 해태-only, so BlackHole stays selected between calls by default.
 RESTORE_ROUTING = os.environ.get("PHONE_RESTORE_ROUTING", "0") == "1"
 STT_RATE = 16000
 STT_BACKEND = os.environ.get("PHONE_STT", os.environ.get("HAETAE_STT", "whispercpp"))  # | faster-whisper
 PCM_RATE = 24000
 
-GREETING_BASE = "네, 자비스입니다"
+GREETING_BASE = "네, 해태입니다"
 GREETING_IN = GREETING_BASE + ". 말씀하세요."
 BYE_REPLY = "네, 끊을게요. 다음에 또 불러 주세요."
 IDLE_BYE = "말씀이 없으셔서 통화를 끊을게요."
@@ -1304,7 +1304,7 @@ def handle_banner(proc_name: str, info: dict, dry_run: bool) -> str:
         log("ignored (not the user)")
         return "ignored"
     if info["kind"] == "video":
-        log("ignored: video call (voice only). Call 자비스 with FaceTime 음성 통화.")
+        log("ignored: video call (voice only). Call 해태 with FaceTime 음성 통화.")
         return "video"
     if dry_run:
         log(f"dry-run: would press 수락 {info['accept']}, mute, route to BlackHole, unmute, converse")
@@ -1448,9 +1448,9 @@ def watch(dry_run: bool, interval: float = 0.8) -> int:
 
 
 def call_out(*_args, **_kwargs) -> int:
-    """Removed 2026-12-05 by the user's decision: 자비스 never places calls. It sends a 통화 요청
+    """Removed 2026-12-05 by the user's decision: 해태 never places calls. It sends a 통화 요청
     (iMessage to MY_PHONE_NUMBER, brain/callreq.py) and the user calls back."""
-    print("자비스는 전화를 걸지 않습니다. 대신 brain이 <call_request>로 "
+    print("해태는 전화를 걸지 않습니다. 대신 brain이 <call_request>로 "
           "통화 요청 문자를 보내고, 사용자가 전화를 걸면 받습니다. 테스트: haetae phone request-test")
     return 2
 
@@ -1980,7 +1980,7 @@ def status() -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="자비스 FaceTime phone")
+    ap = argparse.ArgumentParser(description="해태 FaceTime phone")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor")
     sub.add_parser("test-ax")
@@ -1993,7 +1993,7 @@ def main() -> int:
     p.add_argument("--tts")
     p = sub.add_parser("watch")
     p.add_argument("--dry-run", action="store_true")
-    sub.add_parser("call")  # removed: refuses (자비스 never places calls)
+    sub.add_parser("call")  # removed: refuses (해태 never places calls)
     sub.add_parser("request-test")
     p = sub.add_parser("stt")
     p.add_argument("action", choices=("install", "uninstall", "status", "bench"))

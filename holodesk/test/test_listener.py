@@ -23,11 +23,13 @@ import wakeword as wake  # noqa: E402
 class WakeTests(unittest.TestCase):
     def test_variants_and_rest(self):
         g = wake.WakeGate()
-        for text, want in [("자비스 지금 몇 시야", ("command", "지금 몇 시야")),
-                           ("자 비스, 오늘 날씨 알려줘", ("command", "오늘 날씨 알려줘")),
-                           ("자비쓰 불 꺼줘", ("command", "불 꺼줘")),
-                           ("저기 자비스야 시간 알려줘", ("command", "시간 알려줘")),
-                           ("자비스", ("wake", "")), ("자비스야.", ("wake", "")),
+        for text, want in [("해태 지금 몇 시야", ("command", "지금 몇 시야")),
+                           ("해태야, 오늘 일정 뭐야?", ("command", "오늘 일정 뭐야")),
+                           ("헤태 불 꺼줘", ("command", "불 꺼줘")),
+                           ("헤이 해태 날씨 알려줘", ("command", "날씨 알려줘")),
+                           ("Haetae, what time is it", ("command", "what time is it")),
+                           ("저기 해태야 시간 알려줘", ("command", "시간 알려줘")),
+                           ("해태", ("wake", "")), ("해태야.", ("wake", "")),
                            ("오늘 저녁 뭐 먹지", ("discard", "")), ("", ("discard", ""))]:
             g.close()
             self.assertEqual(g.process(text, 100.0), want, text)
@@ -42,59 +44,60 @@ class WakeTests(unittest.TestCase):
 
     def test_bare_wake_then_command_without_wake(self):
         g = wake.WakeGate(await_s=10)
-        self.assertEqual(g.process("자비스", 50.0)[0], "wake")
+        self.assertEqual(g.process("해태", 50.0)[0], "wake")
         self.assertEqual(g.process("지금 몇 시야", 53.0), ("command", "지금 몇 시야"))
         self.assertEqual(g.process("지금 몇 시야", 70.0)[0], "discard")  # 대기 창(10 s)이 지나면 다시 호출어 필요
 
     def test_tight_variants_accepted(self):
         g = wake.WakeGate()
-        for text, want in [("차비스 지금 몇 시야?", ("command", "지금 몇 시야")),   # 실측: 합성 \"자비스\" -> 차비스
-                           ("자비서야 불 꺼줘", ("command", "불 꺼줘")), ("쟈비스", ("wake", ""))]:
+        for text, want in [("헤태 지금 몇 시야?", ("command", "지금 몇 시야")),   # STT 변형: 헤태, 해테 (자모 1 차이)
+                           ("해테야 불 꺼줘", ("command", "불 꺼줘")), ("헤태", ("wake", "")),
+                           ("해태, 과자 주문해 줘", ("command", "과자 주문해 줘"))]:   # 쉼표로 끊으면 상표 말이 아니다
             g.close()
             self.assertEqual(g.process(text, 1.0), want, text)
 
     def test_addressed_forms_accepted_and_particles_rejected(self):
         g = wake.WakeGate()
-        for text, want in [("자비스야 시간 알려줘", ("command", "시간 알려줘")), ("자비스님 시간 알려줘", ("command", "시간 알려줘")),
-                           ("자비스, 시간 알려줘", ("command", "시간 알려줘")), ("자비스야", ("wake", "")), ("자비스님", ("wake", ""))]:
+        for text, want in [("해태야 시간 알려줘", ("command", "시간 알려줘")), ("해태님 시간 알려줘", ("command", "시간 알려줘")),
+                           ("해태, 시간 알려줘", ("command", "시간 알려줘")), ("해태야", ("wake", "")), ("해태님", ("wake", ""))]:
             g.close()
             self.assertEqual(g.process(text, 1.0), want, text)
-        for text in ["자비스는 뭘까", "자비스가 좋아", "자비스에게 물어봐", "자비스라고 불러", "자비스를 켜줘"]:
+        for text in ["해태는 뭘까", "해태가 좋아", "해태에게 물어봐", "해태라고 불러", "해태를 켜줘"]:
             g.close()
             self.assertEqual(g.process(text, 1.0)[0], "discard", text)
 
     def test_standalone_misspelling_wakes_only_when_it_is_the_whole_segment(self):
         g = wake.WakeGate()
-        for text in ["쟈비세", "차비스", "쟈비세야", "자비수님"]:
+        for text in ["헤테", "해 태", "헤테야", "해대님"]:
             g.close()
             self.assertEqual(g.process(text, 1.0), ("wake", ""), text)
-        for text in ["쟈비세를", "쟈비세 지금 몇 시야", "오늘 쟈비세", "공비", "군비 확충"]:
+        for text in ["헤테를", "헤테 지금 몇 시야", "오늘 헤테", "해도", "행태"]:
             g.close()
             self.assertEqual(g.process(text, 1.0)[0], "discard", text)
 
     def test_short_standalone_relaxed_rule(self):
         g = wake.WakeGate()
-        for text in ["자비", "비스", "자비야", "자비님", "자비스아"]:        # 2-4글자, 자모 거리 <= 2 (+ 야/님/아)
+        for text in ["해태", "해테", "해태야", "해채님", "해태아"]:        # 2글자, 자모 거리 <= 1 (+ 야/님/아)
             g.close()
             self.assertEqual(g.process(text, 1.0)[0], "wake", text)
-        for text in ["공부", "웅장", "응원", "비서", "차비", "사비", "바비", "자비해", "자비스는", "자비스가", "자비스를", "자비스에게", "자비스라고", "네", "오늘 날씨"]:
+        for text in ["해도", "해서", "새해", "해요", "태양", "행태", "해태는", "해태가", "해태를", "해태에게", "해태라고", "네", "오늘 날씨"]:
             g.close()
             self.assertEqual(g.process(text, 1.0)[0], "discard", text)
 
     def test_wake_debug_window_only_when_flag_set(self):
         g = wake.WakeGate()
-        g.process("오늘 아침에 자비스 켜줘", 1.0)
+        g.process("오늘 아침에 해태 켜줘", 1.0)
         self.assertNotIn("_near_window", g.stats)
         os.environ["HOLODESK_WAKE_DEBUG"] = "1"
         try:
-            g.process("오늘 아침에 자비스 켜줘", 1.0)
-            self.assertEqual(g.stats["_near_window"], "자비스")      # 문장 전체가 아니라 3글자 창
+            g.process("오늘 아침에 해태 켜줘", 1.0)
+            self.assertEqual(g.stats["_near_window"], "해태")      # 문장 전체가 아니라 호출어 길이 창
         finally:
             del os.environ["HOLODESK_WAKE_DEBUG"]
 
     def test_rejections_and_near_miss_counts(self):
         g = wake.WakeGate()
-        for text in ["쟈비세를", "공비", "비스킷 먹고 싶다", "콩비스트로 갈까", "자비하는 대한민국", "오늘 아침에 자비스 켜줘", "자비스켜줘"]:
+        for text in ["헤테를", "해도", "해태제과 과자 사줘", "해태 과자 사 줘", "행태 분석해 줘", "오늘 아침에 해태 켜줘", "해태켜줘"]:
             g.close()
             self.assertEqual(g.process(text, 1.0)[0], "discard", text)
         self.assertGreaterEqual(g.stats["near_dist"], 3)      # 개수만 (글자 없음)
@@ -126,7 +129,18 @@ class WakeTests(unittest.TestCase):
 우비 스스로 챙기세요
 강원도 지역에는 대설 특보가 내려졌습니다
 오늘의 운세 말띠 구 사 오 년생 뜻밖의 행운이 따릅니다
-저는 웅 비 같은 건 모르겠어요""".splitlines()
+저는 웅 비 같은 건 모르겠어요
+해 뜨면 깨워 줘
+해도 돼 그럼 해서 보내
+새해 복 많이 받으세요
+내가 해 태워 줄게
+이거 해 대신 저거 하자
+태양이 뜨겁다 해가 진다
+이해태도가 중요합니다
+해태제과 신제품이 나왔습니다
+해태 타이거즈 시절 이야기를 했다
+소비 행태가 바뀌고 있다
+해태상이 광화문 앞에 있습니다""".splitlines()
         g = wake.WakeGate()
         hits = [t for t in corpus if (g.close() or g.process(t, 1.0))[0] != "discard"]
         self.assertEqual(hits, [])
@@ -135,7 +149,7 @@ class WakeTests(unittest.TestCase):
         os.environ["HOLODESK_WAKE"] = "프라이데이, 헤이 비스"
         try:
             self.assertEqual(wake.WakeGate().process("헤이 비스 안녕하세요", 1.0), ("command", "안녕하세요"))
-            self.assertEqual(wake.WakeGate().process("자비스 안녕하세요", 1.0)[0], "discard")
+            self.assertEqual(wake.WakeGate().process("해태 안녕하세요", 1.0)[0], "discard")
         finally:
             del os.environ["HOLODESK_WAKE"]
 
@@ -213,7 +227,7 @@ class HudChannelTests(unittest.TestCase):
     def test_turn_emits_subtitles_in_play_order_and_card_on_separate_channel(self):
         ev = [{"type": "chunk", "text": "오늘은 맑아요. "}, {"type": "chunk", "text": "우산은 필요 없어요.\n"},
               {"type": "done", "model": "m", "is_error": False, "card": "서울 맑음\n21도 https://x.example"}]
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 날씨 알려줘"}, FakeEars(), ask_events=ev)
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 날씨 알려줘"}, FakeEars(), ask_events=ev)
         hq = bus.hud_subscribe()
         a.handle_segment(b"w")
         got = drain(hq)
@@ -229,7 +243,7 @@ class HudChannelTests(unittest.TestCase):
         self.assertTrue(all(e["type"] not in ("subtitle", "card", "subtitle_end") for e in drain(q)))   # 기존 events 채널은 그대로
 
     def test_wake_turn_start_turn_end_are_timestamp_only(self):
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스", b"c": "자비스 날씨", b"n": "그냥 잡담이에요 오늘은"}, FakeEars())
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태", b"c": "해태 날씨", b"n": "그냥 잡담이에요 오늘은"}, FakeEars())
         hq = bus.hud_subscribe()
         a.handle_segment(b"n"); self.assertEqual([e for e in drain(hq) if e["type"] == "wake"], [])      # 호출어 없으면 없다
         a.handle_segment(b"w"); evs = drain(hq)
@@ -242,7 +256,7 @@ class HudChannelTests(unittest.TestCase):
                 self.assertEqual(set(e), {"type", "t"})                                              # 글자 없음
 
     def test_no_card_when_muted_midway_and_none_without_subscribers(self):
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 날씨"}, FakeEars(),
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 날씨"}, FakeEars(),
             ask_events=[{"type": "chunk", "text": "맑아요.\n"}, {"type": "done", "card": "요약"}])
         a.handle_segment(b"w")                                           # 구독자가 없어도 오류 없이 끝난다
         self.assertEqual(bus.hud_subs, [])
@@ -353,26 +367,26 @@ class HudChannelTests(unittest.TestCase):
     def test_compare_choice_is_never_an_approval(self):
         for t in ["2번으로 해줘", "2번으로 해 줘", "1번 골라", "1번 골라줘", "3번으로 할게", "2번으로", "2번이 좋아", "두 번째로 해줘", "1번 선택", "2번으로 진행해"]:
             self.assertIsNone(listener.parse_approval(t), t)
-            self.assertIsNone(listener.parse_approval("자비스 " + t), t)
+            self.assertIsNone(listener.parse_approval("해태 " + t), t)
         self.assertEqual(listener.parse_approval("2번 승인"), (2, "approve"))   # the real command still works
 
     def test_card_first_published_once(self):
         card = {"kind": "compare", "title": "비교", "rows": [["항목", "A", "B"], ["무게", "1kg", "2kg"]]}
         ev = [{"type": "card", "card": card}, {"type": "chunk", "text": "A가 가벼워요.\n"}, {"type": "done", "card": card}]
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 비교해줘"}, FakeEars(), ask_events=ev)
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 비교해줘"}, FakeEars(), ask_events=ev)
         hq = bus.hud_subscribe(); a.handle_segment(b"w")
         got = drain(hq)
         types = [e["type"] for e in got]
         self.assertEqual(types.count("card"), 1)                       # early card, no duplicate at done
         self.assertLess(types.index("card"), types.index("subtitle"))  # before the first spoken sentence
         ev2 = [{"type": "chunk", "text": "네.\n"}, {"type": "done", "card": card}]   # no early card: end-of-turn fallback
-        a2, bus2, *_ = make_assistant({b"w": "자비스 비교해줘"}, FakeEars(), ask_events=ev2)
+        a2, bus2, *_ = make_assistant({b"w": "해태 비교해줘"}, FakeEars(), ask_events=ev2)
         hq2 = bus2.hud_subscribe(); a2.handle_segment(b"w")
         self.assertEqual([e["type"] for e in drain(hq2)].count("card"), 1)
 
     def test_typed_card_event_on_hud_and_pending_body(self):
         ev = [{"type": "chunk", "text": "맑아요.\n"}, {"type": "done", "card": {"kind": "weather", "title": "서울", "rows": [["기온", "21도"]]}}]
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 날씨"}, FakeEars(), ask_events=ev)
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 날씨"}, FakeEars(), ask_events=ev)
         hq = bus.hud_subscribe(); a.handle_segment(b"w")
         cards = [e for e in drain(hq) if e["type"] == "card"]
         self.assertEqual((cards[0]["kind"], cards[0]["title"], cards[0]["rows"]), ("weather", "서울", [["기온", "21도"]]))
@@ -391,7 +405,7 @@ class HudChannelTests(unittest.TestCase):
         self.assertIs(h2[2]["one_click"], False)                                                                             # 불리언 true 만 인정
 
     def test_bare_wake_speaks_cached_greeting_without_brain_then_window(self):
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스", b"c": "자비스 날씨"}, FakeEars())
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태", b"c": "해태 날씨"}, FakeEars())
         a.chime = True
         hq = bus.hud_subscribe()
         self.assertEqual(a.handle_segment(b"w"), "wake")
@@ -407,7 +421,7 @@ class HudChannelTests(unittest.TestCase):
         self.assertNotIn(a.GREETING, spoken[1:])
 
     def test_greeting_skipped_when_muted_or_tts_fails(self):
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스"}, FakeEars())
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태"}, FakeEars())
         a.chime = True
         a.tts = lambda text: (_ for _ in ()).throw(RuntimeError("tts down"))
         self.assertEqual(a.handle_segment(b"w"), "wake")                                          # 합성 실패: 차임으로 대신하고 죽지 않는다
@@ -429,10 +443,10 @@ class HudChannelTests(unittest.TestCase):
     def test_daemon_fast_stream_events(self):
         ev = [{"type": "turn_start", "fast": "time"}, {"type": "chunk", "text": "지금은 열두 시예요.\n"},
               {"type": "done", "fast": "time", "daemon": True}]
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 몇 시야"}, FakeEars(), ask_events=ev)
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 몇 시야"}, FakeEars(), ask_events=ev)
         self.assertEqual(a.handle_segment(b"w"), "command")
         self.assertEqual(spoken, ["지금은 열두 시예요."]); self.assertGreater(sinks[0].bytes, 0)
-        a2, bus2, q2, asked2, spoken2, sinks2 = make_assistant({b"w": "자비스 그만 말해"}, FakeEars(),
+        a2, bus2, q2, asked2, spoken2, sinks2 = make_assistant({b"w": "해태 그만 말해"}, FakeEars(),
             ask_events=[{"type": "turn_start", "fast": "stop"}, {"type": "stop"}, {"type": "chunk", "text": "안 읽혀야 해요.\n"}, {"type": "done"}])
         a2.handle_segment(b"w")
         self.assertEqual(spoken2, [])                                                            # stop 이면 말하지 않는다
@@ -485,7 +499,7 @@ class VoiceApprovalTests(unittest.TestCase):
         return a, bus, q, asked, spoken, sent
 
     def test_matched_command_goes_to_daemon_not_brain_and_speaks_fixed_text(self):
-        a, bus, q, asked, spoken, sent = self.mk({b"a": "자비스 1번 승인"})
+        a, bus, q, asked, spoken, sent = self.mk({b"a": "해태 1번 승인"})
         self.assertEqual(a.handle_segment(b"a"), "approval")
         self.assertEqual(sent, [(1, "approve")])
         self.assertEqual((asked, a.brain_calls), ([], 0))                      # brain 은 부르지 않는다
@@ -493,7 +507,7 @@ class VoiceApprovalTests(unittest.TestCase):
         self.assertFalse(a.gate.is_open(a.clock()) if hasattr(a.gate, "is_open") else a.gate.open_until > a.clock())   # 후속 창을 열지 않는다
 
     def test_numbered_command_carries_the_displayed_items_id(self):
-        a, bus, q, asked, spoken, sent = self.mk({b"a": "자비스 2번 승인", b"b": "자비스 승인", b"c": "자비스 5번 거절"})
+        a, bus, q, asked, spoken, sent = self.mk({b"a": "해태 2번 승인", b"b": "해태 승인", b"c": "해태 5번 거절"})
         bus.set_tasks([], {"pending": [{"n": 1, "id": "aaaaaa", "title": "x", "kind": "task"}, {"n": 2, "id": "0f3c9b", "title": "y", "kind": "tool"}]})
         a.handle_segment(b"a"); self.assertEqual(sent[-1], (2, "approve", "0f3c9b"))
         a._tts_end = -1e9
@@ -502,17 +516,17 @@ class VoiceApprovalTests(unittest.TestCase):
         a.handle_segment(b"c"); self.assertEqual(sent[-1], (5, "deny"))                # 목록에 없는 번호: id 없이 보내 데몬이 거절하게 한다
 
     def test_deny_and_unnumbered(self):
-        a, *_, sent = self.mk({b"a": "자비스, 거절해줘"})
+        a, *_, sent = self.mk({b"a": "해태, 거절해줘"})
         a.handle_segment(b"a"); self.assertEqual(sent, [(None, "deny")])
 
     def test_long_utterance_still_goes_to_brain(self):
-        a, bus, q, asked, spoken, sent = self.mk({b"a": "자비스 승인 메일 좀 정리해 줘"})
+        a, bus, q, asked, spoken, sent = self.mk({b"a": "해태 승인 메일 좀 정리해 줘"})
         self.assertEqual(a.handle_segment(b"a"), "command")
         self.assertEqual(sent, []); self.assertEqual(asked, ["승인 메일 좀 정리해 줘"])
 
     def test_wake_word_required_followup_window_is_not_enough(self):
         now = [1000.0]
-        a, bus, q, asked, spoken, sent = self.mk({b"1": "자비스 날씨", b"2": "승인"}, now=now)
+        a, bus, q, asked, spoken, sent = self.mk({b"1": "해태 날씨", b"2": "승인"}, now=now)
         a.handle_segment(b"1"); now[0] += 5
         self.assertEqual(a.handle_segment(b"2"), "ignored")                    # 호출어 없는 후속 창
         self.assertEqual(sent, []); self.assertEqual(asked, ["날씨"])            # 승인 안 됨, brain 에도 안 감
@@ -520,7 +534,7 @@ class VoiceApprovalTests(unittest.TestCase):
 
     def test_ignored_while_tts_playing_and_for_1s_after(self):
         now = [1000.0]
-        a, bus, q, asked, spoken, sent = self.mk({b"a": "자비스 승인"}, now=now)
+        a, bus, q, asked, spoken, sent = self.mk({b"a": "해태 승인"}, now=now)
         a.busy.acquire()                                                      # 말하는 중
         self.assertEqual(a.handle_segment(b"a"), "ignored"); self.assertEqual(sent, [])
         a.busy.release()
@@ -530,24 +544,24 @@ class VoiceApprovalTests(unittest.TestCase):
         self.assertEqual(a.handle_segment(b"a"), "approval"); self.assertEqual(sent, [(None, "approve")])
 
     def test_barge_in_segment_never_approves(self):
-        a, bus, q, asked, spoken, sent = self.mk({b"a": "자비스 승인"})
+        a, bus, q, asked, spoken, sent = self.mk({b"a": "해태 승인"})
         a.barge_pending = True
         self.assertEqual(a.handle_segment(b"a"), "ignored"); self.assertEqual(sent, []); self.assertEqual(asked, [])
 
     def test_muted_or_paused_never_approves(self):
-        a, bus, q, asked, spoken, sent = self.mk({b"a": "자비스 승인"})
+        a, bus, q, asked, spoken, sent = self.mk({b"a": "해태 승인"})
         a.muted = True; self.assertEqual(a.handle_segment(b"a"), "ignored"); a.muted = False
         a.paused = True; self.assertEqual(a.handle_segment(b"a"), "ignored")
         self.assertEqual(sent, [])
 
     def test_daemon_down_speaks_failure_and_never_asks_brain(self):
-        a, bus, q, asked, spoken, sent = self.mk({b"a": "자비스 승인"}, say="")
+        a, bus, q, asked, spoken, sent = self.mk({b"a": "해태 승인"}, say="")
         a.approve = lambda n, d, pid=None: {"ok": False, "say": ""}
         self.assertEqual(a.handle_segment(b"a"), "approval")
         self.assertEqual(asked, []); self.assertIn("못했어요", "".join(spoken))
 
     def test_off_when_no_approve_hook(self):
-        a, bus, q, asked, spoken, sent = self.mk({b"a": "자비스 승인"})
+        a, bus, q, asked, spoken, sent = self.mk({b"a": "해태 승인"})
         a.approve = None
         self.assertEqual(a.handle_segment(b"a"), "command"); self.assertEqual(asked, ["승인"])   # 훅이 없으면 예전처럼 brain 으로
 
@@ -564,7 +578,7 @@ class VoiceApprovalTests(unittest.TestCase):
 class AssistantTests(unittest.TestCase):
     def test_wake_command_reaches_brain_and_speaks(self):
         ears = FakeEars()
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 지금 몇 시야"}, ears)
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 지금 몇 시야"}, ears)
         self.assertEqual(a.handle_segment(b"w"), "command")
         self.assertEqual(asked, ["지금 몇 시야"])
         self.assertTrue(spoken and sinks[0].bytes > 0)
@@ -588,7 +602,7 @@ class AssistantTests(unittest.TestCase):
 
     def test_followup_window_then_closes(self):
         now = [1000.0]
-        a, bus, q, asked, *_ = make_assistant({b"1": "자비스 날씨", b"2": "내일은?", b"3": "그럼 모레는?"}, FakeEars(), clock=lambda: now[0])
+        a, bus, q, asked, *_ = make_assistant({b"1": "해태 날씨", b"2": "내일은?", b"3": "그럼 모레는?"}, FakeEars(), clock=lambda: now[0])
         a.handle_segment(b"1")
         now[0] += 5
         self.assertEqual(a.handle_segment(b"2"), "command")      # 호출어 없이 12 s 안
@@ -597,7 +611,7 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(asked, ["날씨", "내일은?"])
 
     def test_bare_wake_cues_then_next_is_command(self):
-        a, bus, q, asked, *_ = make_assistant({b"1": "자비스", b"2": "지금 몇 시야"}, FakeEars())
+        a, bus, q, asked, *_ = make_assistant({b"1": "해태", b"2": "지금 몇 시야"}, FakeEars())
         self.assertEqual(a.handle_segment(b"1"), "wake")
         self.assertTrue(any(e["type"] == "wake" for e in drain(q)))
         self.assertEqual(asked, [])
@@ -606,7 +620,7 @@ class AssistantTests(unittest.TestCase):
 
     def test_mute_closes_mic_and_ignores_segments(self):
         ears = FakeEars()
-        a, bus, q, asked, *_ = make_assistant({b"w": "자비스 시간"}, ears)
+        a, bus, q, asked, *_ = make_assistant({b"w": "해태 시간"}, ears)
         a.set_muted(True)
         self.assertFalse(ears.open)
         self.assertEqual(bus.state["state"], "muted"); self.assertFalse(bus.state["mic"])
@@ -616,7 +630,7 @@ class AssistantTests(unittest.TestCase):
 
     def test_call_pause(self):
         ears = FakeEars()
-        a, bus, q, asked, *_ = make_assistant({b"w": "자비스 시간"}, ears)
+        a, bus, q, asked, *_ = make_assistant({b"w": "해태 시간"}, ears)
         a.set_paused(True)
         self.assertFalse(ears.open); self.assertEqual(bus.state["state"], "paused-call")
         self.assertEqual(a.handle_segment(b"w"), "ignored")
@@ -633,7 +647,7 @@ class AssistantTests(unittest.TestCase):
             release.wait(2)
             yield b"\x10\x00" * 2400
 
-        a = listener.Assistant(bus, lambda w: "자비스 길게 말해줘", lambda t: iter([{"type": "chunk", "text": "아주 긴 문장입니다. "}, {"type": "done"}]),
+        a = listener.Assistant(bus, lambda w: "해태 길게 말해줘", lambda t: iter([{"type": "chunk", "text": "아주 긴 문장입니다. "}, {"type": "done"}]),
                                tts, listener.NullSink, ears=None, chime=False, call_probe=lambda: False)
         th = threading.Thread(target=a.handle_segment, args=(b"x",)); th.start()
         self.assertTrue(started.wait(2))
@@ -641,7 +655,7 @@ class AssistantTests(unittest.TestCase):
         self.assertFalse(th.is_alive()); self.assertEqual(bus.state["state"], "idle")
 
     def test_empty_reply_gets_fallback_text(self):
-        a, bus, q, asked, *_ = make_assistant({b"w": "자비스 시간"}, FakeEars(), ask_events=[{"type": "done", "is_error": False}])
+        a, bus, q, asked, *_ = make_assistant({b"w": "해태 시간"}, FakeEars(), ask_events=[{"type": "done", "is_error": False}])
         a.handle_segment(b"w")
         self.assertEqual(bus.turns[0]["bot"], "(빈 답이 왔어요)")
 
@@ -654,7 +668,7 @@ class AssistantTests(unittest.TestCase):
         wavb = b.getvalue()
         heads = []
         a, bus, q, asked, *_ = make_assistant({wavb: "군비 지금 몇 시야"}, FakeEars())
-        a.head_transcribe = lambda w: (heads.append(len(w)) or "자비스")
+        a.head_transcribe = lambda w: (heads.append(len(w)) or "해태")
         self.assertEqual(a.handle_segment(wavb), "command")                  # near-miss -> 앞 1.5초 재판정 -> 호출어
         self.assertEqual(asked, ["지금 몇 시야"]); self.assertEqual(a.gate.stats["head_rescued"], 1)
         self.assertLess(heads[0], len(wavb))                                  # 잘라 낸 구간만 다시 받아쓴다
@@ -666,20 +680,20 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(a3.handle_segment(wavb), "discard")
 
     def test_mute_between_stt_and_turn_is_dropped(self):
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 시간"}, FakeEars())
-        a.transcribe = lambda w: (setattr(a, "muted", True) or "자비스 시간")   # STT 가 끝나는 순간 음소거
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 시간"}, FakeEars())
+        a.transcribe = lambda w: (setattr(a, "muted", True) or "해태 시간")   # STT 가 끝나는 순간 음소거
         self.assertEqual(a.handle_segment(b"w"), "ignored")
         self.assertEqual((asked, spoken, a.brain_calls), ([], [], 0))
         self.assertEqual(len(bus.turns), 0)
 
     def test_mute_before_run_turn_check(self):
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 시간"}, FakeEars())
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 시간"}, FakeEars())
         a.muted = True
         a.run_turn("시간", 0.0)           # 직접 호출해도 마지막 확인에서 버린다
         self.assertEqual((asked, spoken, a.brain_calls), ([], [], 0))
 
     def test_mute_during_brain_stream_turn_finishes_and_speaks(self):
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 시간"}, FakeEars())
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 시간"}, FakeEars())
 
         def ask(text):
             a.set_muted(True)             # 답이 오는 도중 음소거: 듣기만 끈다
@@ -698,7 +712,7 @@ class AssistantTests(unittest.TestCase):
     def test_mute_while_speaking_keeps_turn_and_hud_and_closes_only_the_mic(self):
         gate_play, started = threading.Event(), threading.Event()
         ears = FakeEars()
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 시간"}, ears)
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 시간"}, ears)
         hq = bus.hud_subscribe()
 
         def tts(text):
@@ -720,7 +734,7 @@ class AssistantTests(unittest.TestCase):
     def test_unmute_during_turn_reopens_mic_only_after_it_ends(self):
         started, gate_play = threading.Event(), threading.Event()
         ears = FakeEars()
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 시간"}, ears)
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 시간"}, ears)
 
         def tts(text):
             started.set(); gate_play.wait(3)
@@ -737,7 +751,7 @@ class AssistantTests(unittest.TestCase):
 
     def test_call_pause_still_stops_playback(self):
         started, gate_play = threading.Event(), threading.Event()
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 시간"}, FakeEars())
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 시간"}, FakeEars())
 
         def tts(text):
             started.set(); gate_play.wait(3)
@@ -752,7 +766,7 @@ class AssistantTests(unittest.TestCase):
 
     def test_mute_after_synthesis_before_playback_still_plays(self):
         ready = threading.Event(); go = threading.Event()
-        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "자비스 시간"}, FakeEars())
+        a, bus, q, asked, spoken, sinks = make_assistant({b"w": "해태 시간"}, FakeEars())
 
         def tts(text):
             ready.set(); go.wait(2)
@@ -765,7 +779,7 @@ class AssistantTests(unittest.TestCase):
 
     def test_followup_window_is_announced_and_closes_on_mute(self):
         now = [1000.0]
-        a, bus, q, asked, *_ = make_assistant({b"1": "자비스 날씨", b"2": "자비스"}, FakeEars(), clock=lambda: now[0])
+        a, bus, q, asked, *_ = make_assistant({b"1": "해태 날씨", b"2": "해태"}, FakeEars(), clock=lambda: now[0])
         a.handle_segment(b"1")
         wins = [e["remaining"] for e in drain(q) if e["type"] == "window"]
         self.assertEqual(wins[0], 0.0); self.assertEqual(wins[-1], 12.0)       # 시작할 때 0, 답이 끝나면 12초
@@ -781,7 +795,7 @@ class AssistantTests(unittest.TestCase):
             raise OSError("down")
             yield
         bus = listener.Bus(keep_turns=True); q = bus.subscribe()
-        a = listener.Assistant(bus, lambda w: "자비스 시간", ask, lambda t: iter(()), listener.NullSink, chime=False, call_probe=lambda: False)
+        a = listener.Assistant(bus, lambda w: "해태 시간", ask, lambda t: iter(()), listener.NullSink, chime=False, call_probe=lambda: False)
         a.handle_segment(b"x")
         self.assertTrue(any(e["type"] == "notice" for e in drain(q))); self.assertEqual(bus.state["state"], "idle")
 
@@ -1033,7 +1047,7 @@ class PacedSink:
 class StopTests(unittest.TestCase):
     def mk(self, ask, tts, sink, ears=None, barge=True):
         bus = listener.Bus(keep_turns=True)
-        a = listener.Assistant(bus, lambda w: "자비스 길게 말해줘", ask, tts, lambda: sink, ears=ears, chime=False,
+        a = listener.Assistant(bus, lambda w: "해태 길게 말해줘", ask, tts, lambda: sink, ears=ears, chime=False,
                                call_probe=lambda: False, barge=barge)
         return a, bus
 
@@ -1187,7 +1201,7 @@ class StuckStateRecoveryTests(unittest.TestCase):
 
     def test_hung_speaker_write_is_reset_by_the_watchdog_and_next_wake_works(self):
         hung = self.HungSink(); good = PacedSink(); asked = []
-        a, bus = self.mk([hung, good], {b"1": "자비스 길게 말해줘", b"2": "자비스 시간 알려줘"}, asked, ears=FakeEars())
+        a, bus = self.mk([hung, good], {b"1": "해태 길게 말해줘", b"2": "해태 시간 알려줘"}, asked, ears=FakeEars())
         a.watchdog_s = 0.4
         a._watchdog_thread = threading.Thread(target=a._watchdog, daemon=True); a._watchdog_thread.start()
         th = threading.Thread(target=a.handle_segment, args=(b"1",)); th.start()
@@ -1203,7 +1217,7 @@ class StuckStateRecoveryTests(unittest.TestCase):
 
     def test_barge_with_stop_word_returns_to_idle_and_next_wake_works(self):
         sink = PacedSink(); asked = []; ears = FakeEars()
-        a, bus = self.mk([sink, PacedSink()], {b"1": "자비스 길게 말해줘", b"s": "그만", b"2": "자비스 날씨 알려줘"}, asked, ears=ears)
+        a, bus = self.mk([sink, PacedSink()], {b"1": "해태 길게 말해줘", b"s": "그만", b"2": "해태 날씨 알려줘"}, asked, ears=ears)
         th = threading.Thread(target=a.handle_segment, args=(b"1",)); th.start()
         while len(sink.times) < 3:
             time.sleep(0.01)
@@ -1216,7 +1230,7 @@ class StuckStateRecoveryTests(unittest.TestCase):
 
     def test_barge_with_command_runs_the_command_and_state_returns(self):
         sink = PacedSink(); asked = []
-        a, bus = self.mk([sink, PacedSink()], {b"1": "자비스 길게 말해줘", b"c": "아니 날씨 알려줘"}, asked, ears=FakeEars())
+        a, bus = self.mk([sink, PacedSink()], {b"1": "해태 길게 말해줘", b"c": "아니 날씨 알려줘"}, asked, ears=FakeEars())
         th = threading.Thread(target=a.handle_segment, args=(b"1",)); th.start()
         while len(sink.times) < 3:
             time.sleep(0.01)
@@ -1226,7 +1240,7 @@ class StuckStateRecoveryTests(unittest.TestCase):
 
     def test_utterance_during_a_busy_turn_is_retried_not_dropped(self):
         asked = []
-        a, bus = self.mk([PacedSink()], {b"1": "자비스 시간 알려줘"}, asked, ears=FakeEars())
+        a, bus = self.mk([PacedSink()], {b"1": "해태 시간 알려줘"}, asked, ears=FakeEars())
         a.busy.acquire()                                           # 다른 턴이 아직 끝나는 중
         threading.Timer(0.4, a.busy.release).start()
         self.assertEqual(a.handle_segment(b"1"), "command")        # 예전엔 "command" 라고 하면서 말을 버렸다
@@ -1235,7 +1249,7 @@ class StuckStateRecoveryTests(unittest.TestCase):
 
     def test_busy_beyond_the_grace_reports_busy_and_does_not_start_a_turn(self):
         asked = []
-        a, bus = self.mk([PacedSink()], {b"1": "자비스 시간 알려줘"}, asked, ears=FakeEars())
+        a, bus = self.mk([PacedSink()], {b"1": "해태 시간 알려줘"}, asked, ears=FakeEars())
         a.busy_grace_s = 0.2
         a.busy.acquire()
         try:
@@ -1248,7 +1262,7 @@ class StuckStateRecoveryTests(unittest.TestCase):
         class Sink(PacedSink):
             pass
         sink = Sink(); asked = []
-        a, bus = self.mk([sink], {b"1": "자비스 시간 알려줘"}, asked, ears=FakeEars())
+        a, bus = self.mk([sink], {b"1": "해태 시간 알려줘"}, asked, ears=FakeEars())
         orig = listener.Turn
         listener.Turn = lambda *a_, **k: (_ for _ in ()).throw(RuntimeError("no threads"))
         try:
@@ -1263,7 +1277,7 @@ class StuckStateRecoveryTests(unittest.TestCase):
         class BadEars(FakeEars):
             def end_speaking(self): raise RuntimeError("boom")
         asked = []
-        a, bus = self.mk([PacedSink(), PacedSink()], {b"1": "자비스 시간", b"2": "자비스 날씨"}, asked, ears=BadEars())
+        a, bus = self.mk([PacedSink(), PacedSink()], {b"1": "해태 시간", b"2": "해태 날씨"}, asked, ears=BadEars())
         a.handle_segment(b"1")
         self.assertFalse(a.busy.locked()); self.assertIsNone(a.turn); self.assertEqual(bus.state["state"], "idle")
         self.assertEqual(a.handle_segment(b"2"), "command")               # 정리 중 예외가 나도 다음 턴이 돈다
@@ -1353,7 +1367,7 @@ class BargeAssistantTests(unittest.TestCase):
         sink = PacedSink()
         ears = FakeEars()
         bus = listener.Bus(keep_turns=True)
-        texts = {b"w": "자비스 길게 말해줘", b"b": "아니 그거 말고 날씨 알려줘"}
+        texts = {b"w": "해태 길게 말해줘", b"b": "아니 그거 말고 날씨 알려줘"}
         asked = []
 
         def ask(t):
@@ -1404,10 +1418,10 @@ class BargeAssistantTests(unittest.TestCase):
         with mock.patch.object(listener, "CANCEL_FLAG") as flag:
             flag.exists.return_value = True
             try:
-                self.assertEqual(a.handle_segment("자비스 길게 말해줘".encode(), mic=True), "command")
+                self.assertEqual(a.handle_segment("해태 길게 말해줘".encode(), mic=True), "command")
                 self.assertTrue(ready.wait(1))
                 self.assertEqual(ears.deaf[-1], 0)
-                self.assertEqual(a.handle_segment("자비스 1번 승인".encode(), mic=True), "discard")
+                self.assertEqual(a.handle_segment("해태 1번 승인".encode(), mic=True), "discard")
                 self.assertEqual(a.handle_segment("취소하지 마".encode(), mic=True), "discard")
                 start = time.monotonic()
                 self.assertEqual(a.handle_segment("아니, 됐어".encode(), mic=True), "stop")
@@ -1422,7 +1436,7 @@ class BargeAssistantTests(unittest.TestCase):
 
     def test_barge_off_keeps_half_duplex(self):
         sink = PacedSink(); ears = FakeEars()
-        a = listener.Assistant(listener.Bus(keep_turns=True), lambda w: "자비스 말해줘", StopTests.long_ask, lambda t: iter([b"\x10\x00" * 2400]), lambda: sink,
+        a = listener.Assistant(listener.Bus(keep_turns=True), lambda w: "해태 말해줘", StopTests.long_ask, lambda t: iter([b"\x10\x00" * 2400]), lambda: sink,
                                ears=ears, chime=False, call_probe=lambda: False, barge=False)
         a.handle_segment(b"x")
         self.assertEqual(getattr(ears, "speaking_started", 0), 0)
@@ -1431,7 +1445,7 @@ class BargeAssistantTests(unittest.TestCase):
 class NoConversationStoreTests(unittest.TestCase):
     def test_default_bus_keeps_no_turns_and_turn_events_carry_no_text(self):
         bus = listener.Bus(); q = bus.subscribe()
-        a = listener.Assistant(bus, lambda w: "자비스 비밀 질문이에요", lambda t: iter([{"type": "chunk", "text": "비밀 답변입니다. "}, {"type": "done"}]),
+        a = listener.Assistant(bus, lambda w: "해태 비밀 질문이에요", lambda t: iter([{"type": "chunk", "text": "비밀 답변입니다. "}, {"type": "done"}]),
                                lambda t: iter(()), listener.NullSink, chime=False, call_probe=lambda: False)
         a.handle_segment(b"x")
         evs = drain(q)

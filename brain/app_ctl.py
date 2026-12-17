@@ -1,4 +1,4 @@
-"""자비스 app control (Accessibility): the security boundary of task profile "app".
+"""해태 app control (Accessibility): the security boundary of task profile "app".
 
 Scope: read-only app inspection plus Notes/Calendar acting and Finder read (live companion "L2a").
 
@@ -63,7 +63,7 @@ HELPER_LOG = APPCTL_DIR / "helper.log"
 LIB_FILES = ("app_ctl.py", "axnative.py", "approval_store.py", "config/app_allow.txt", "config/browser_highrisk.txt")
 UV_PYTHON_LINK = Path(__file__).resolve().parents[1] / "openjarvis/.venv/bin/python"
 BUBBLE_ID = "com.haetae.bubble"
-EYE_NOTIFY = "com.haetae.eye.captured"     # the bubble shows "자비스가 화면을 봤어요" on this Darwin notification
+EYE_NOTIFY = "com.haetae.eye.captured"     # the bubble shows "해태가 화면을 봤어요" on this Darwin notification
 
 MODES = ("read", "act", "send")
 MAX_CALLS = 80              # tool calls per task

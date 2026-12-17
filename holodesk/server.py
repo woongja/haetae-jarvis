@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""자비스 Holodesk 로컬 서버 (표준 라이브러리 + openjarvis venv 의 sounddevice/numpy). 127.0.0.1 에만 바인딩한다.
+"""해태 Holodesk 로컬 서버 (표준 라이브러리 + openjarvis venv 의 sounddevice/numpy). 127.0.0.1 에만 바인딩한다.
 
 - 정적 파일: holodesk/ 안의 허용된 확장자만. index.html 에는 실행마다 새로 만든 토큰을 끼워 넣는다.
-- 상시 음성(listener.py): 서버가 마이크를 직접 열어 호출어 "자비스" 를 기다리고, 명령만 whisper -> brain -> ElevenLabs -> 스피커로 보낸다.
+- 상시 음성(listener.py): 서버가 마이크를 직접 열어 호출어 "해태" 를 기다리고, 명령만 whisper -> brain -> ElevenLabs -> 스피커로 보낸다.
 - GET  /api/events   상태/마이크 음량/받아쓴 명령/답 글자를 SSE 로 밀어 준다 (토큰 필요).
 - POST /api/mute     음소거(마이크 스트림을 실제로 닫는다). POST /api/stop 말하는 중이면 멈춤.
 - POST /api/estop    음성을 먼저 끊고 brain 에 모두 정지를 요청한다.
@@ -81,7 +81,7 @@ class VoiceError(Exception):
         self.message = message
 
 
-WAKE_PROMPT = "자비스, 자비스야."   # holodesk 전용 whisper 서버의 초기 프롬프트 (HOLODESK_WHISPER_PROMPT 로 바꾸거나 비울 수 있다)
+WAKE_PROMPT = "해태, 해태야."   # holodesk 전용 whisper 서버의 초기 프롬프트 (HOLODESK_WHISPER_PROMPT 로 바꾸거나 비울 수 있다)
 HOLO_SOCK = Path.home() / ".openjarvis" / "brain" / "whisper-holo.sock"
 _holo = {"proc": None}
 
@@ -89,8 +89,8 @@ _holo = {"proc": None}
 def start_holo_whisper() -> bool:
     """holodesk 전용 whisper-server 를 하나 더 띄운다 (같은 모델, 자기 소켓).
     공용 서버(phone 이 쓰는 whisper.sock)는 `-mc 0` 이라 프롬프트가 무시된다. 건드리지 않고 별도로 둔다:
-    `-mc 64 --prompt "자비스, 자비스야." --carry-initial-prompt` 로 이름 철자를 "자비스" 로 끌어당긴다.
-    측정(합성 음성): 공용 서버는 "쟈비세", 전용 서버는 "자비스." 로 적었고 무음/잡음에서 호출어가 지어지지 않았다."""
+    `-mc 64 --prompt "해태, 해태야." --carry-initial-prompt` 로 이름 철자를 "해태" 로 끌어당긴다.
+    측정(합성 음성, 이전 3글자 호출어 기준): 공용 서버는 이름 철자를 틀렸고, 전용 서버는 맞게 적었으며 무음/잡음에서 호출어가 지어지지 않았다."""
     if os.environ.get("HOLODESK_WHISPER_OWN", "1") == "0":
         return False
     binary = shutil.which("whisper-server") or "/opt/homebrew/bin/whisper-server"
@@ -1195,7 +1195,7 @@ def serve(port: int) -> None:
                  debug=os.environ.get("HOLODESK_DEBUG") == "1")
     if not srv.debug:                      # 디버그/테스트 서버는 실제 서버의 제어 파일(holodesk.json)을 건드리지 않는다
         write_state_file(port, token)
-    print(f"자비스 Holodesk: http://127.0.0.1:{port}/  (종료: Ctrl+C)  tts={tts_mode} mic={'on' if mic else 'off'} "
+    print(f"해태 Holodesk: http://127.0.0.1:{port}/  (종료: Ctrl+C)  tts={tts_mode} mic={'on' if mic else 'off'} "
           f"sink={sink}", flush=True)
     import signal
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))  # kill 로 끌 때도 정리

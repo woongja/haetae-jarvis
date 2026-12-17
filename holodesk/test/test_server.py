@@ -27,7 +27,7 @@ def make_wav(seconds=0.2, rate=16000):
 
 class Fake(server.Backends):
     calls = []
-    text = "자비스 지금 몇 시야"
+    text = "해태 지금 몇 시야"
 
     @staticmethod
     def transcribe(wav):
@@ -144,7 +144,7 @@ class T(unittest.TestCase):
             d.cleanup()
 
     def setUp(self):
-        Fake.calls.clear(); Fake.text = "자비스 지금 몇 시야"
+        Fake.calls.clear(); Fake.text = "해태 지금 몇 시야"
         self.assistant.brain_calls = 0
         self.assistant.gate.close()
         self.assistant.set_muted(False)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the floating 자비스 bubble: bubble/*.swift -> ~/.openjarvis/bubble/HaetaeBubble.app (ad-hoc signed).
+# Build the floating 해태 bubble: bubble/*.swift -> ~/.openjarvis/bubble/HaetaeBubble.app (ad-hoc signed).
 # CommandLineTools swiftc only (no Xcode project, no third-party deps, no network).
 # Usage: haetae-bubble-build [--check]   (--check: build into a temp dir, verify, discard)
 set -euo pipefail

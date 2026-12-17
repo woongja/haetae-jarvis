@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 morning briefing: refresh the Google snapshot, ask the brain, speak the answer.
+"""해태 morning briefing: refresh the Google snapshot, ask the brain, speak the answer.
 
 Run inside the openjarvis venv with .env loaded (bin/haetae brief does both):
   brief.py [--now] [--text-only] [--tts-to DIR]
@@ -282,7 +282,7 @@ def main() -> int:
         prompt = SELECT_MAIL.format(path=snap_copy)
         if spoke:
             (STATE_DIR / brief_refs.FILE).unlink(missing_ok=True)
-    console.print("[bold cyan]자비스:[/bold cyan] ", end="")
+    console.print("[bold cyan]해태:[/bold cyan] ", end="")
     try:
         res = isolated_turn(prompt, mouth, console, model=brain.CFG.get("model", "sonnet"), cwd=run_dir, briefing=briefing)
         if res and res.get("text"):

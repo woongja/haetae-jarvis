@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 timed reminders (예약 알림): the brain schedules, the trusted daemon fires. Stdlib only.
+"""해태 timed reminders (예약 알림): the brain schedules, the trusted daemon fires. Stdlib only.
 
 The brain cannot send or schedule anything itself. It ends its answer with
     <reminder at="2026-12-06T09:00" reason="논문 마감"/>          (Asia/Seoul wall-clock time)
@@ -15,7 +15,7 @@ holodesk/data/reminders.json.
 Firing: run_loop() is a thread inside the brain daemon. It wakes at most every 30 s (earlier when
 something is due sooner), reloads the file, and delivers each due reminder as an iMessage to
 MY_PHONE_NUMBER only (callreq.send_imessage, same gate) with the wording
-    "자비스 알림: <reason>"          (late: "자비스 알림 (늦은 알림): <reason>")
+    "해태 알림: <reason>"          (late: "해태 알림 (늦은 알림): <reason>")
 and queues it in callreq's queue so the next phone greeting reads it. Due reminders found more than
 2 minutes late (Mac asleep/off, daemon down) get the late note if < 12 h late, else status "missed".
 Dry run: while ~/.openjarvis/brain/reminders.dryrun exists, delivery appends to
@@ -310,7 +310,7 @@ def handle(raw: str, source: str = "user", log=print, now: dt.datetime | None = 
 # --------------------------------------------------------------------------
 
 def message_text(reason: str, late: bool) -> str:
-    return f"자비스 알림{' (늦은 알림)' if late else ''}: {reason}"
+    return f"해태 알림{' (늦은 알림)' if late else ''}: {reason}"
 
 
 def _deliver(item: dict, late: bool, sender, log) -> None:

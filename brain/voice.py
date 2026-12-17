@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자비스 voice loop on the Claude brain.
+"""해태 voice loop on the Claude brain.
 
 Ears and mouth come from OpenJarvis (faster-whisper STT, ElevenLabs TTS via
 openjarvis.cli._voice_chat.VoiceSession); the brain daemon does the thinking.
@@ -387,7 +387,7 @@ def brain_turn(text: str, mouth, console, external: bool = False, channel: str =
     t0 = time.time()
     done = None
     marks = {"first_chunk_abs": None, "first_sentence_abs": None}
-    console.print("[bold cyan]자비스:[/bold cyan] ", end="")
+    console.print("[bold cyan]해태:[/bold cyan] ", end="")
     for ev in brain.request({"op": "ask", "text": text, "external": external, "channel": channel}):
         kind = ev.get("type")
         if kind == "chunk":
@@ -435,7 +435,7 @@ def fallback_ask(text: str, mouth: Mouth, console):
         answer = ""
     if not answer:
         answer = "지금은 답할 수 없습니다."
-    console.print(f"[bold cyan]자비스(로컬):[/bold cyan] {answer}")
+    console.print(f"[bold cyan]해태(로컬):[/bold cyan] {answer}")
     for s in SentenceSplitter().feed(answer + "\n") or [answer]:
         mouth.say(s)
 
@@ -528,7 +528,7 @@ def main() -> int:
 
     session.warm_up()
     notifier = Notifier()
-    console.print("[bold]자비스 (Claude brain)[/bold] — 입력하거나 Enter 후 말하세요. 종료: Ctrl-D")
+    console.print("[bold]해태 (Claude brain)[/bold] — 입력하거나 Enter 후 말하세요. 종료: Ctrl-D")
     while True:
         for note in notifier.drain():
             console.print(f"[bold magenta]알림:[/bold magenta] {note['text']}")

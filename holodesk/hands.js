@@ -1,4 +1,4 @@
-// 자비스 Holodesk — MediaPipe 손 추적과 제스처(집기/이동/두 손 크기 조절).
+// 해태 Holodesk — MediaPipe 손 추적과 제스처(집기/이동/두 손 크기 조절).
 // 모든 추론은 브라우저 안(WASM/WebGL)에서 돈다. 영상 프레임은 어디로도 보내지 않는다.
 
 import * as Panels from './panels.js';
