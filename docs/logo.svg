@@ -1,28 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <defs>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3.2" result="b1"/><feGaussianBlur stdDeviation="9" result="b2"/>
-      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
-    <!-- mane: neon zig-zag crown -->
-    <path stroke="#c084fc" stroke-width="3.2" d="M58 150 L44 124 L66 116 L56 88 L84 88 L84 60 L108 72 L128 44 L148 72 L172 60 L172 88 L200 88 L190 116 L212 124 L198 150 L214 176 L188 182 L190 208 L164 200"/>
-    <path stroke="#c084fc" stroke-width="3.2" d="M58 150 L42 176 L68 182 L66 208 L92 200"/>
-    <!-- horn -->
-    <path stroke="#f472b6" stroke-width="3.6" d="M120 92 L128 26 L136 92"/>
-    <!-- face shield -->
-    <path stroke="#22d3ee" stroke-width="4" d="M128 92 L170 106 L180 146 L164 188 L128 208 L92 188 L76 146 L86 106 Z"/>
-    <!-- brows -->
-    <path stroke="#22d3ee" stroke-width="4" d="M92 126 L120 136 M164 126 L136 136"/>
-    <!-- eyes -->
-    <path stroke="#f472b6" stroke-width="4.2" d="M98 146 L118 150 M158 146 L138 150"/>
-    <!-- nose -->
-    <path stroke="#22d3ee" stroke-width="3.4" d="M118 162 L138 162 L128 172 Z"/>
-    <!-- mouth + fangs -->
-    <path stroke="#22d3ee" stroke-width="3.4" d="M104 180 L128 190 L152 180"/>
-    <path stroke="#e0f2fe" stroke-width="3" d="M112 183 L116 194 M144 183 L140 194"/>
-    <!-- core gem -->
-    <path stroke="#f472b6" stroke-width="3" d="M128 106 L133 116 L128 124 L123 116 Z"/>
+ <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur stdDeviation="2.2" result="a"/><feGaussianBlur stdDeviation="6.5" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <g transform="translate(0 -24) scale(1 1.19)">
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+  <g stroke="#c4b5fd" stroke-width="4.5">
+   <path d="M70 120 Q64 102 70 92 Q84 94 92 104"/>
+   <path d="M186 120 Q192 102 186 92 Q172 94 164 104"/>
+   <path d="M112 108 a5 5 0 1 1 -6 -5 a10 10 0 0 1 14 2"/><path d="M144 108 a5 5 0 1 0 6 -5 a10 10 0 0 0 -14 2"/><path d="M70 154 a5 5 0 1 1 -6 -5 a10 10 0 0 1 14 2"/><path d="M186 154 a5 5 0 1 0 6 -5 a10 10 0 0 0 -14 2"/>
   </g>
+  <g stroke="#67e8f9" stroke-width="5.5">
+   <path d="M110 88 A19.8 19.8 0 0 1 146 88 A28.7 28.7 0 0 1 198 92 A22.2 22.2 0 0 1 204 132 A19.8 19.8 0 0 1 206 168 A16.4 16.4 0 0 1 186 190 A19.9 19.9 0 0 1 150 194 A24.2 24.2 0 0 1 106 194 A19.9 19.9 0 0 1 70 190 A16.4 16.4 0 0 1 50 168 A19.8 19.8 0 0 1 52 132 A22.2 22.2 0 0 1 58 92 A28.7 28.7 0 0 1 110 88 Z"/>
+   <path d="M119 90 L126 60 Q128 55 130 60 L137 90 Q128 95 119 90 Z"/>
+   <path d="M92 152 A16 16 0 0 1 113 139 A16 16 0 0 1 143 139 A16 16 0 0 1 164 152 A18 18 0 0 1 158 176 A44 30 0 0 1 98 176 A18 18 0 0 1 92 152 Z"/>
+   <path d="M114 148 A14 10 0 0 1 142 148 A14 10 0 0 1 114 148 Z"/>
+   <path d="M94 128 A13 13 0 0 1 118 124"/><path d="M162 128 A13 13 0 0 0 138 124"/>
+   <path d="M116 166 Q128 174 140 166"/>
+  </g>
+  <g fill="#67e8f9"><circle cx="108" cy="130" r="4.6"/><circle cx="148" cy="130" r="4.6"/>
+   <circle cx="122" cy="150" r="2.6"/><circle cx="134" cy="150" r="2.6"/></g>
+ </g>
+ </g>
 </svg>
