@@ -2,6 +2,10 @@
   <img src="docs/banner-en.png" alt="Haetae" width="100%">
 </p>
 
+<h1 align="center">Haetae (해태)</h1>
+
+<p align="center"><b>A personal-assistant harness that sees, listens and acts for you</b><br>A JARVIS-style AI personal assistant · haetae-jarvis</p>
+
 <p align="center">
   Language: <a href="README.md">한국어</a> | <b>English</b>
 </p>
