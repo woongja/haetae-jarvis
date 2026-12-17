@@ -14,6 +14,17 @@
 
 > 한국어 기반으로 개발했습니다. 영어 설정(`HAETAE_LANG=en`)도 있지만 일부만 번역돼 있습니다.
 
+## 화면
+
+<p align="center">
+  <img src="docs/screens/hud-overview.png" alt="작업 패널과 승인 카드" width="100%">
+</p>
+<p align="center">
+  <img src="docs/screens/hud-listen.png" alt="듣는 중" width="49%">
+  <img src="docs/screens/hud-speak.png" alt="답하는 중" width="49%">
+</p>
+<p align="center"><sub>HUD 디자인 시안 — 진행 중인 작업, 두 번 눌러 승인하는 카드, 듣기·말하기 상태</sub></p>
+
 ## 핵심 구조
 ![구조도](docs/architecture-ko.png)
 

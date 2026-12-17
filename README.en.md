@@ -14,6 +14,17 @@
 
 > Built Korean-first. An English setting (`HAETAE_LANG=en`) exists, but only part of it is translated.
 
+## Screens
+
+<p align="center">
+  <img src="docs/screens/hud-overview.png" alt="Task panel and approval card" width="100%">
+</p>
+<p align="center">
+  <img src="docs/screens/hud-listen.png" alt="Listening" width="49%">
+  <img src="docs/screens/hud-speak.png" alt="Speaking" width="49%">
+</p>
+<p align="center"><sub>HUD design concept (Korean UI) — running tasks, a two-click approval card, listening and speaking states</sub></p>
+
 ## Architecture
 ![Architecture](docs/architecture-en.png)
 
