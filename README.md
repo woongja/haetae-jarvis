@@ -1,10 +1,10 @@
-<p align="center">
-  <img src="docs/banner-ko.png" alt="해태 (Haetae)" width="100%">
-</p>
-
 <h1 align="center">해태 (Haetae)</h1>
 
 <p align="center"><b>보고, 듣고, 대신 움직이는 개인 비서 하네스</b><br>JARVIS 스타일 AI 개인 비서 · haetae-jarvis</p>
+
+<p align="center">
+  <img src="docs/banner-ko.png" alt="해태 (Haetae)" width="100%">
+</p>
 
 <p align="center">
   Language: <b>한국어</b> | <a href="README.en.md">English</a>
